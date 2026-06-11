@@ -109,7 +109,8 @@
     gcc gnumake gdb pkg-config
     distrobox
     zotero
-    ripcord
+    discord
+    slack
     prismlauncher
     openconnect
   ]) ++ [
@@ -117,8 +118,14 @@
   ];
 
   programs = {
-    vim.enable = true;
-    git.enable = true;
+    neovim.enable = true;
+    git = {
+      enable = true;
+      config = {
+        user.name = "Nolan Lizmi";
+        init.defaultBranch = "main";
+      };
+    };
     vscode = {
       enable = true;
       extensions = with pkgs.vscode-extensions; [
