@@ -109,8 +109,6 @@
     gcc gnumake gdb pkg-config
     distrobox
     zotero
-    discord
-    slack
     prismlauncher
     openconnect
   ]) ++ [
