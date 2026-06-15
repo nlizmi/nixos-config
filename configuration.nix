@@ -254,7 +254,7 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   swapDevices = [{
-    device = "/var/lib/swapfile";
-    size = 16 * 1024; # 16 GiB
+    device = "/swapfile";
+    size = 8 * 1024; # 8 GiB
   }];
 }
