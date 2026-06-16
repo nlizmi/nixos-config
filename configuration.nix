@@ -113,12 +113,12 @@
     distrobox
     zotero
     prismlauncher
+    helix
   ]) ++ [
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   programs = {
-    neovim.enable = true;
     git = {
       enable = true;
       config = {
