@@ -9,6 +9,10 @@
     ./hardware-configuration.nix
   ];
 
+  nixpkgs.overlays = [
+    inputs.nix-vscode-extensions.overlays.default
+  ];
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -128,7 +132,7 @@
     };
     vscode = {
       enable = true;
-      extensions = with pkgs.vscode-extensions; [
+      extensions = (with pkgs.vscode-extensions; [
         rust-lang.rust-analyzer
         ms-python.python
         ms-python.vscode-pylance
@@ -144,7 +148,9 @@
         jnoortheen.nix-ide
         mkhl.direnv
         tamasfe.even-better-toml
-      ];
+      ]) ++ (with pkgs.vscode-marketplace; [
+        ms-vscode.remote-server
+      ]);
     };
     starship = {
       enable = true;
