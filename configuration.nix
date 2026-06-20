@@ -5,10 +5,14 @@
     ./hardware-configuration.nix
   ];
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix = {
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    gc.automatic = true;
+    optimise.automatic = true;
+  };
 
   nixpkgs = {
     overlays = [ inputs.nix-vscode-extensions.overlays.default ];
