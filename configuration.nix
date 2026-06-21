@@ -113,9 +113,10 @@
       zotero
       prismlauncher
       helix
-    ]) ++ [
-      inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
+    ]) ++ (with inputs; [
+      zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+      todo.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ]);
     gnome.excludePackages = with pkgs; [
       gnome-tour
       yelp
