@@ -1,5 +1,8 @@
 { inputs, config, pkgs, ... }:
 
+let
+  sys = pkgs.stdenv.hostPlatform.system;
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -113,9 +116,10 @@
       zotero
       prismlauncher
       helix
+      zed-editor
     ]) ++ (with inputs; [
-      zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-      todo.packages.${pkgs.stdenv.hostPlatform.system}.default
+      zen-browser.packages.${sys}.default
+      todo.packages.${sys}.default
     ]);
     gnome.excludePackages = with pkgs; [
       gnome-tour
@@ -190,19 +194,15 @@
         }
       '';
     };
-    nix-ld = {
-      enable = true;
-      libraries = with pkgs; [
-        stdenv.cc.cc.lib
-        zlib
-        openssl
-      ];
-    };
     steam = {
       enable = true;
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
+    };
+    nix-ld = {
+      enable = true;
+      libraries = pkgs.steam-run.args.multiPkgs pkgs;
     };
   };
 
