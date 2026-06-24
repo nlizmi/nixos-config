@@ -17,15 +17,12 @@ in
     optimise.automatic = true;
   };
 
-  nixpkgs = {
-    overlays = [ inputs.nix-vscode-extensions.overlays.default ];
-    config.allowUnfree = true;
-  };
-
-  swapDevices = [{
-    device = "/swapfile";
-    size = 16 * 1024; # 16 GiB
-  }];
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 16 * 1024;
+    }
+  ];
 
   boot = {
     loader = {
@@ -96,104 +93,16 @@ in
       "networkmanager"
       "wheel"
     ];
-    packages = with pkgs; [];
   };
 
-  environment = {
-    systemPackages = (with pkgs; [
-      wget
-      ptyxis
-      gnome-boxes
-      qgis
-      blender
-      siril
-      spotify
-      gnome-tweaks
-      uv
-      rustc cargo rust-analyzer
-      gcc gnumake gdb pkg-config
-      distrobox
-      zotero
-      prismlauncher
-      helix
-      zed-editor
-    ]) ++ (with inputs; [
-      zen-browser.packages.${sys}.default
-      todo.packages.${sys}.default
-    ]);
-    gnome.excludePackages = with pkgs; [
-      gnome-tour
-      yelp
-      gnome-console
-      epiphany
-    ];
-    sessionVariables.NIXOS_OZONE_WL = "1";
-  };
+  environment.gnome.excludePackages = with pkgs; [
+    gnome-tour
+    yelp
+    gnome-console
+    epiphany
+  ];
 
   programs = {
-    git = {
-      enable = true;
-      config = {
-        user.name = "Nolan Lizmi";
-        init.defaultBranch = "main";
-      };
-    };
-    vscode = {
-      enable = true;
-      extensions = (with pkgs.vscode-extensions; [
-        rust-lang.rust-analyzer
-        ms-python.python
-        ms-python.vscode-pylance
-        ms-python.vscode-python-envs
-        ms-toolsai.jupyter
-        ms-toolsai.jupyter-keymap
-        ms-toolsai.jupyter-renderers
-        ms-toolsai.vscode-jupyter-slideshow
-        ms-toolsai.vscode-jupyter-cell-tags
-        ms-vscode-remote.remote-containers
-        ms-vscode-remote.remote-ssh
-        ms-vscode.cpptools
-        jnoortheen.nix-ide
-        mkhl.direnv
-        tamasfe.even-better-toml
-      ]) ++ (with pkgs.vscode-marketplace; [
-        ms-vscode.remote-server
-      ]);
-    };
-    starship = {
-      enable = true;
-      settings = {
-        add_newline = true;
-        directory = {
-          truncate_to_repo = false;
-          truncation_length = 0;
-          style = "bold blue";
-        };
-        container.style = "bold cyan";
-      };
-    };
-    direnv = {
-      enable = true;
-      direnvrcExtra = ''
-        layout_uv() {
-          if [[ -d ".venv" ]]; then
-            VIRTUAL_ENV="$(pwd)/.venv"
-          fi
-          if [[ -z $VIRTUAL_ENV || ! -d $VIRTUAL_ENV ]]; then
-            log_status "No virtual environment exists. Executing \`uv venv\` to create one."
-            uv venv
-            VIRTUAL_ENV="$(pwd)/.venv"
-          fi
-          if [ -d ".venv/bin" ]; then
-            PATH_add .venv/bin
-          elif [ -d ".venv/Scripts" ]; then
-            PATH_add .venv/Scripts
-          fi
-          export UV_ACTIVE=1  # or VENV_ACTIVE=1
-          export VIRTUAL_ENV
-        }
-      '';
-    };
     steam = {
       enable = true;
       remotePlay.openFirewall = true;
@@ -206,23 +115,10 @@ in
     };
   };
 
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.11"; # Did you read the comment?
+  system.stateVersion = "25.11";
 
   virtualisation.podman = {
     enable = true;
     dockerCompat = true;
-  };
-
-  xdg.terminal-exec = {
-    enable = true;
-    settings = {
-      default = [ "org.gnome.Ptyxis.desktop" ];
-    };
   };
 }
