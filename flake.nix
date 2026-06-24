@@ -21,7 +21,6 @@
   outputs = inputs: {
     nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem rec {
       system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
       pkgs = import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
