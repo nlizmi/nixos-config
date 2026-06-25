@@ -9,6 +9,7 @@ in
     homeDirectory = "/home/${username}";
     stateVersion = "25.11";
     packages = with pkgs; [
+      wl-clipboard
       wget
       gnome-tweaks
       gnome-boxes
