@@ -62,21 +62,91 @@ in
     helix = {
       enable = true;
       settings = {
+        theme = "greenflow";
         editor = {
+          color-modes = true;
           line-number = "relative";
           mouse = false;
           lsp.display-messages = true;
-          cursor-shape = {
-            normal = "block";
-            insert = "bar";
-            select = "underline";
-          };
-          file-picker.hidden = false;
+          # cursor-shape = {
+          #   normal = "block";
+          #   insert = "bar";
+          #   select = "underline";
+          # };
         };
         keys = {
           normal = no-arrows;
           insert = no-arrows;
           select = no-arrows;
+        };
+      };
+      themes.greenflow = let
+        darker = "#1e211d";
+        dark = "#242823";
+        med = "#3d4736";
+        bright = "#6a805d";
+        brighter = "#9cb68f";
+        white = "#ffffff";
+        vermillion = "#ff4e24";
+        orange = "#ff8d3e";
+        lime = "#98ff5e";
+        mint = "#00ffab";
+        sky = "#00e7ff";
+        periwinkle = "#82b2ff";
+        purple = "#a281ff";
+      in {
+        "ui.background" = { bg = dark; };
+        "ui.text" = brighter;
+        "ui.cursor.normal" = { fg = darker; bg = periwinkle; };
+        "ui.cursor.insert" = { fg = darker; bg = mint; };
+        "ui.cursor.select" = { fg = darker; bg = orange; };
+        "ui.cursor.primary.normal" = { fg = darker; bg = periwinkle; underline.style = "line"; };
+        "ui.cursor.primary.insert" = { fg = darker; bg = mint; underline.style = "line"; };
+        "ui.cursor.primary.select" = { fg = darker; bg = orange; underline.style = "line"; };
+        "ui.selection" = { fg = darker; bg = orange; };
+        "ui.gutter" = { bg = darker; };
+        "ui.linenr" = med;
+        "ui.linenr.selected" = bright;
+        "ui.statusline" = { fg = white; bg = bright; };
+        "ui.statusline.normal" = { fg = darker; bg = periwinkle; modifiers = [ "bold" ]; };
+        "ui.statusline.insert" = { fg = darker; bg = mint; modifiers = [ "bold" ]; };
+        "ui.statusline.select" = { fg = darker; bg = orange; modifiers = [ "bold" ]; };
+        "error" = vermillion;
+        "warning" = orange;
+        "info" = sky;
+        "hint" = periwinkle;
+        "diagnostic" = { underline.style = "dashed"; };
+        "attribute" = white;
+        "type" = sky;
+        "constructor" = mint;
+        "constant" = orange;
+        "constant.character.escape" = lime;
+        "constant.numeric" = purple;
+        "string" = orange;
+        "comment" = bright;
+        "comment.line.documentation" = orange;
+        "comment.block.documentation" = orange;
+        "variable" = { fg = white; modifiers = [ "italic" ]; };
+        "variable.builtin" = lime;
+        "variable.parameter" = periwinkle;
+        "variable.other.member" = white;
+        "label" = orange;
+        "punctuation" = brighter;
+        "punctuation.special" = vermillion;
+        "keyword" = lime;
+        "operator" = vermillion;
+        "function" = mint;
+        "function.macro" = vermillion;
+        "function.special" = vermillion;
+        "tag" = lime;
+        "namespace" = sky;
+        "special" = vermillion;
+        "markup" = white;
+        "diff.plus" = mint;
+        "diff.minus" = vermillion;
+        "diff.delta" = lime;
+        palette = {
+          inherit darker dark med bright brighter white vermillion orange lime sky periwinkle purple;
         };
       };
     };
