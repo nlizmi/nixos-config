@@ -2,6 +2,16 @@
 
 let
   sys = pkgs.stdenv.hostPlatform.system;
+  no-arrows = {
+    up = "no_op";
+    down = "no_op";
+    left = "no_op";
+    right = "no_op";
+    pageup = "no_op";
+    pagedown = "no_op";
+    home = "no_op";
+    end = "no_op";
+  };
 in
 {
   home = rec {
@@ -49,7 +59,27 @@ in
     };
     ptyxis.enable = true;
     zed-editor.enable = true;
-    helix.enable = true;
+    helix = {
+      enable = true;
+      settings = {
+        editor = {
+          line-number = "relative";
+          mouse = false;
+          lsp.display-messages = true;
+          cursor-shape = {
+            normal = "block";
+            insert = "bar";
+            select = "underline";
+          };
+          file-picker.hidden = false;
+        };
+        keys = {
+          normal = no-arrows;
+          insert = no-arrows;
+          select = no-arrows;
+        };
+      };
+    };
     vscode = {
       enable = true;
       profiles.default.extensions = (with pkgs.vscode-extensions; [
