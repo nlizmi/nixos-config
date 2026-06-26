@@ -68,9 +68,11 @@ in
           color-modes = true;
           line-number = "relative";
           mouse = false;
+          lsp.display-inlay-hints = true;
           statusline = {
-            left = [ "mode" "spinner" ];
-            center = [ "read-only-indicator" ];
+            left = [ "mode" "spinner" "file-absolute-path" "read-only-indicator" "version-control" ];
+            center = [ "position" "selections" "primary-selection-length" "register" ];
+            right = [ "diagnostics" "file-encoding" ];
             mode = {
               normal = "normal";
               insert = "insert";
@@ -139,7 +141,8 @@ in
         "diagnostic" = { underline.style = "dashed"; };
         "attribute" = white;
         "type" = sky;
-        "constructor" = mint;
+        "type.enum.variant" = orange;
+        "constructor" = sky;
         "constant" = orange;
         "constant.character.escape" = lime;
         "constant.numeric" = purple;
