@@ -64,15 +64,20 @@ in
       settings = {
         theme = "greenflow";
         editor = {
+          bufferline = "always";
           color-modes = true;
           line-number = "relative";
           mouse = false;
-          lsp.display-messages = true;
-          # cursor-shape = {
-          #   normal = "block";
-          #   insert = "bar";
-          #   select = "underline";
-          # };
+          statusline = {
+            left = [ "mode" "spinner" ];
+            center = [ "read-only-indicator" ];
+            mode = {
+              normal = "normal";
+              insert = "insert";
+              select = "select";
+            };
+            separator = "::";
+          };
         };
         keys = {
           normal = no-arrows;
@@ -95,22 +100,38 @@ in
         periwinkle = "#82b2ff";
         purple = "#a281ff";
       in {
-        "ui.background" = { bg = dark; };
+        "ui.background" = { fg = lime; bg = dark; };
+        "ui.background.separator" = lime;
         "ui.text" = brighter;
+        "ui.text.focus" = { fg = white; bg = med; };
+        "ui.text.inactive" = bright;
+        "ui.text.directory" = orange;
         "ui.cursor.normal" = { fg = darker; bg = periwinkle; };
         "ui.cursor.insert" = { fg = darker; bg = mint; };
         "ui.cursor.select" = { fg = darker; bg = orange; };
-        "ui.cursor.primary.normal" = { fg = darker; bg = periwinkle; underline.style = "line"; };
-        "ui.cursor.primary.insert" = { fg = darker; bg = mint; underline.style = "line"; };
-        "ui.cursor.primary.select" = { fg = darker; bg = orange; underline.style = "line"; };
+        "ui.cursor.primary.normal" = { fg = darker; bg = periwinkle; modifiers = [ "fast_blink" ]; underline.style = "line"; };
+        "ui.cursor.primary.insert" = { fg = darker; bg = mint; modifiers = [ "fast_blink" ]; underline.style = "line"; };
+        "ui.cursor.primary.select" = { fg = darker; bg = orange; modifiers = [ "fast_blink" ]; underline.style = "line"; };
         "ui.selection" = { fg = darker; bg = orange; };
         "ui.gutter" = { bg = darker; };
         "ui.linenr" = med;
         "ui.linenr.selected" = bright;
-        "ui.statusline" = { fg = white; bg = bright; };
+        "ui.statusline" = { fg = white; bg = med; };
         "ui.statusline.normal" = { fg = darker; bg = periwinkle; modifiers = [ "bold" ]; };
         "ui.statusline.insert" = { fg = darker; bg = mint; modifiers = [ "bold" ]; };
         "ui.statusline.select" = { fg = darker; bg = orange; modifiers = [ "bold" ]; };
+        "ui.bufferline" = { fg = brighter; bg = dark; };
+        "ui.bufferline.active" = { fg = white; bg = med; };
+        "ui.bufferline.background" = { bg = darker; };
+        "ui.menu" = { fg = brighter; bg = darker; };
+        "ui.menu.selected" = { fg = white; bg = med; };
+        "ui.popup" = { fg = lime; bg = darker; };
+        "ui.help" = { fg = lime; bg = darker; };
+        "ui.window" = lime;
+        "ui.highlight" = lime;
+        "ui.virtual.inlay-hint" = { fg = med; bg = darker; };
+        "ui.virtual.inlay-hint.parameter" = periwinkle;
+        "ui.virtual.inlay-hint.type" = sky;
         "error" = vermillion;
         "warning" = orange;
         "info" = sky;
@@ -145,6 +166,7 @@ in
         "diff.plus" = mint;
         "diff.minus" = vermillion;
         "diff.delta" = lime;
+        "diff.delta.conflict" = orange;
         palette = {
           inherit darker dark med bright brighter white vermillion orange lime sky periwinkle purple;
         };
