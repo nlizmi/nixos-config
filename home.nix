@@ -28,6 +28,7 @@ in
       siril
       zotero
       spotify
+      lunar-client
       rustc rust-analyzer
       gnumake gdb pkg-config
       inputs.zen-browser.packages.${sys}.default
@@ -193,8 +194,10 @@ in
         jnoortheen.nix-ide
         mkhl.direnv
         tamasfe.even-better-toml
+        charliermarsh.ruff
       ]) ++ (with pkgs.vscode-marketplace; [
         ms-vscode.remote-server
+        astral-sh.ty
       ]);
     };
     distrobox.enable = true;
