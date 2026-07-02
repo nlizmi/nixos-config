@@ -15,6 +15,10 @@
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    waterfox = {
+      url = "github:Hythera/nix-waterfox";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     todo.url = "github:nlizmi/todo";
   };
 
