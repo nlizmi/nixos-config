@@ -32,7 +32,6 @@ in
       rustc rust-analyzer
       gnumake gdb pkg-config
       inputs.zen-browser.packages.${sys}.default
-      inputs.waterfox.packages.${sys}.waterfox-bin
       inputs.todo.packages.${sys}.default
     ];
     sessionVariables.NIXOS_OZONE_WL = "1";
