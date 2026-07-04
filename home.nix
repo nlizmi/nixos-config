@@ -28,7 +28,6 @@ in
       siril
       zotero
       spotify
-      lunar-client
       rustc rust-analyzer
       gnumake gdb pkg-config
       inputs.zen-browser.packages.${sys}.default
