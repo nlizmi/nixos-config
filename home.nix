@@ -32,7 +32,6 @@ in
       gnumake gdb pkg-config
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
-      inputs.ds9.packages.${sys}.default
     ];
     sessionVariables.NIXOS_OZONE_WL = "1";
   };

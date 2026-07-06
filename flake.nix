@@ -15,10 +15,6 @@
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ds9 = {
-      url = "github:gen740/ds9";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     todo.url = "github:nlizmi/todo";
   };
 
