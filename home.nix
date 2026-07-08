@@ -20,6 +20,7 @@ in
       spotify
       rustc rust-analyzer
       gnumake gdb pkg-config
+      python3
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];
