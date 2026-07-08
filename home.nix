@@ -28,18 +28,18 @@ in
 
   programs = {
     bash.enable = true;
-    git = import ./git.nix;
-    ssh = import ./ssh.nix;
-    starship = import ./starship.nix;
+    git = import programs/git.nix;
+    ssh = import programs/ssh.nix;
+    starship = import programs/starship.nix;
     ptyxis.enable = true;
     zed-editor.enable = true;
-    vscode = import ./vscode.nix { inherit pkgs; };
-    helix = import ./helix.nix;
+    vscode = import programs/vscode.nix { inherit pkgs; };
+    helix = import programs/helix.nix;
     distrobox.enable = true;
     uv.enable = true;
     cargo.enable = true;
     gcc.enable = true;
-    direnv = import ./direnv.nix;
+    direnv = import programs/direnv.nix;
     prismlauncher.enable = true;
     home-manager.enable = true;
   };
