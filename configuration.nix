@@ -1,11 +1,7 @@
-{ config, pkgs, ... }:
-
-let
-  sys = pkgs.stdenv.hostPlatform.system;
-in
-{
+{ inputs, config, pkgs, ... }: {
   imports = [
     ./hardware-configuration.nix
+    inputs.home-manager.nixosModules.default
   ];
 
   nix = {
@@ -13,8 +9,23 @@ in
       "nix-command"
       "flakes"
     ];
-    gc.automatic = true;
+    gc = {
+      automatic = true;
+      options = "--delete-older-than 3d";
+    };
     optimise.automatic = true;
+  };
+
+  nixpkgs = {
+    config.allowUnfree = true;
+    overlays = [ inputs.nix-vscode-extensions.overlays.default ];
+  };
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs; };
+    users.nlizmi = ./home.nix;
   };
 
   swapDevices = [
