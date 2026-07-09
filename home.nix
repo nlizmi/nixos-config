@@ -18,6 +18,7 @@ in
       siril
       zotero
       spotify
+      aseprite
       rustc rust-analyzer
       gnumake gdb pkg-config
       python3
