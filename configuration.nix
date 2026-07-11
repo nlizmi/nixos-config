@@ -93,6 +93,9 @@
       pulse.enable = true;
     };
     openssh.enable = true;
+    udev.extraRules = ''
+      SUBSYSTEM=="usb", ATTR{idVendor}=="0403", ATTR{idProduct}=="faf0", MODE="0666", GROUP="plugdev"
+    '';
   };
 
   security.rtkit.enable = true;

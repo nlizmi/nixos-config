@@ -43,6 +43,7 @@ in
     gcc.enable = true;
     direnv = import programs/direnv.nix;
     prismlauncher.enable = true;
+    discord.enable = true;
     home-manager.enable = true;
   };
 
