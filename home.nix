@@ -22,6 +22,8 @@ in
       rustc rust-analyzer
       gnumake gdb pkg-config
       python3
+      ffmpeg
+      inkscape
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];

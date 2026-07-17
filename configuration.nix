@@ -109,12 +109,15 @@
     ];
   };
 
-  environment.gnome.excludePackages = with pkgs; [
-    gnome-tour
-    yelp
-    gnome-console
-    epiphany
-  ];
+  environment = {
+    etc."ssl/cert.pem".source = "/etc/ssl/certs/ca-bundle.crt";
+    gnome.excludePackages = with pkgs; [
+      gnome-tour
+      yelp
+      gnome-console
+      epiphany
+    ];
+  };
 
   programs = {
     steam = {
