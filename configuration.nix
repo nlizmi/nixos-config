@@ -19,6 +19,19 @@
       dates = "daily";
     };
   };
+ 
+  system = {
+    stateVersion = "25.11";
+    autoUpgrade = {
+      enable = true;
+      flake = "./flake.nix";
+      dates = "daily";
+      flags = [
+        "--print-build-logs"
+        "--commit-lock-file"
+      ];
+    };
+  };
 
   nixpkgs = {
     config.allowUnfree = true;
@@ -97,9 +110,6 @@
       pulse.enable = true;
     };
     openssh.enable = true;
-    udev.extraRules = ''
-      SUBSYSTEM=="usb", ATTR{idVendor}=="0403", ATTR{idProduct}=="faf0", MODE="0666", GROUP="plugdev"
-    '';
   };
 
   security.rtkit.enable = true;
@@ -135,8 +145,6 @@
       libraries = pkgs.steam-run.args.multiPkgs pkgs;
     };
   };
-
-  system.stateVersion = "25.11";
 
   virtualisation.podman = {
     enable = true;
