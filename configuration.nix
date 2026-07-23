@@ -22,15 +22,15 @@
  
   system = {
     stateVersion = "25.11";
-    #autoUpgrade = {
-    #  enable = true;
-    #  flake = "./flake.nix";
-    #  dates = "daily";
-    #  flags = [
-    #    "--print-build-logs"
-    #    "--commit-lock-file"
-    #  ];
-    #};
+    # autoUpgrade = {
+    #   enable = true;
+    #   flake = "./flake.nix";
+    #   dates = "daily";
+    #   flags = [
+    #     "--print-build-logs"
+    #     "--commit-lock-file"
+    #   ];
+    # };
   };
 
   nixpkgs = {
