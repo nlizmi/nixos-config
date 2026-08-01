@@ -1,7 +1,6 @@
 {
   enable = true;
   nix-direnv.enable = true;
-  enableBashIntegration = true;
   stdlib = ''
     layout_uv() {
       if [[ -d ".venv" ]]; then

@@ -13,7 +13,6 @@ in
       wget
       gnome-tweaks
       gnome-boxes
-      qgis
       blender
       siril
       zotero
@@ -44,6 +43,7 @@ in
     cargo.enable = true;
     gcc.enable = true;
     direnv = import programs/direnv.nix;
+    devenv.enable = true;
     prismlauncher.enable = true;
     discord.enable = true;
     home-manager.enable = true;
