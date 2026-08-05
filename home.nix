@@ -23,6 +23,7 @@ in
       # gnumake gdb pkg-config
       python3
       inkscape
+      freecad
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];
