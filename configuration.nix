@@ -5,10 +5,18 @@
   ];
 
   nix = {
-    settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
+    settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+      extra-substituters = [
+        "https://noctalia.cachix.org"
+      ];
+      extra-trusted-public-keys = [
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      ];
+    };
     gc = {
       automatic = true;
       dates = "daily";
@@ -22,15 +30,6 @@
  
   system = {
     stateVersion = "25.11";
-    # autoUpgrade = {
-    #   enable = true;
-    #   flake = "./flake.nix";
-    #   dates = "daily";
-    #   flags = [
-    #     "--print-build-logs"
-    #     "--commit-lock-file"
-    #   ];
-    # };
   };
 
   nixpkgs = {
@@ -144,6 +143,7 @@
       enable = true;
       libraries = pkgs.steam-run.args.multiPkgs pkgs;
     };
+    niri.enable = true;
   };
 
   virtualisation.podman = {

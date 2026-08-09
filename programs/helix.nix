@@ -39,7 +39,7 @@ in
     };
   };
   themes.greenflow = let
-    colors = import ./data/greenflow.nix;
+    colors = import ../data/greenflow.nix;
   in {
     palette = colors;
     "ui.background" = { fg = "lime"; bg = "dark"; };

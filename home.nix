@@ -4,6 +4,10 @@ let
   sys = pkgs.stdenv.hostPlatform.system;
 in
 {
+  imports = [
+    inputs.noctalia.homeModules.default
+  ];
+
   home = {
     inherit username;
     homeDirectory = "/home/${username}";
@@ -31,6 +35,7 @@ in
   };
 
   programs = {
+    noctalia.enable = true;
     bash.enable = true;
     git = import programs/git.nix;
     ssh = import programs/ssh.nix;
@@ -48,5 +53,13 @@ in
     prismlauncher.enable = true;
     discord.enable = true;
     home-manager.enable = true;
+  };
+
+  xdg = {
+    terminal-exec = {
+      enable = true;
+      settings.default = [ "ghostty" ];
+    };
+    configFile."niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/niri/config.kdl";
   };
 }

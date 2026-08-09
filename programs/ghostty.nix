@@ -5,7 +5,7 @@
     theme = "greenflow";
   };
   themes.greenflow = let
-    colors = import ./data/greenflow.nix;
+    colors = import ../data/greenflow.nix;
   in {
     background = colors.dark;
     cursor-color = colors.brighter;
