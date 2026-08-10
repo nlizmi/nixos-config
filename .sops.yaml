@@ -1,8 +1,0 @@
-keys:
-  - &nlizmi age1efw5xc78a67l9mv4026sqj4vr5kmqnyryu8g59et6svyuvzngdhsvw0q38
-creation_rules:
-  - path_regex: secrets\.yaml$
-    key_groups:
-    - age:
-      - *nlizmi
-

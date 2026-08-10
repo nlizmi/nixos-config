@@ -54,31 +54,11 @@
     zswap.enable = true;
   };
 
-  sops = {
-    defaultSopsFile = ./secrets.yaml;
-    secrets = {
-      cu-vpn-password = {};
-      cu-vpn-duo = {};  
-    };
-  };
-
   networking = {
     hostName = "nixos";
     networkmanager = {
       enable = true;
       plugins = [ pkgs.networkmanager-openconnect ];
-      ensureProfiles.secrets.entries = let
-        cu-vpn-entry = key: secretsKey: {
-          matchId = "CU VPN";
-          matchSetting = "vpn";
-          matchType = "vpn";
-          inherit key;
-          file = config.sops.secrets.${secretsKey}.path;
-        };
-      in [
-        (cu-vpn-entry "form:main:password" "cu-vpn-password")
-        (cu-vpn-entry "form:main:secondary_password" "cu-vpn-duo")
-      ];
     };
     firewall = {
       allowedTCPPorts = [ 57621 ];
@@ -172,6 +152,7 @@
     };
     niri.enable = true;
     noctalia-greeter.enable = true;
+    nm-applet.enable = true;
   };
 
   virtualisation.podman = {
