@@ -711,3 +711,8 @@ blur {
   noise 0.03      // grain overlay (default: 0.02)
   saturation 1.0  // color saturation boost (default: 1.5)
 }
+
+cursor {
+  xcursor-size 32
+  xcursor-theme "Posy_Cursor_Black"
+}
