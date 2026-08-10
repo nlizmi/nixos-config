@@ -21,7 +21,6 @@
     gc = {
       automatic = true;
       dates = "daily";
-      #options = "--delete-older-than 3d";
     };
     optimise = {
       automatic = true;
@@ -121,6 +120,7 @@
       "networkmanager"
       "wheel"
     ];
+    shell = pkgs.nushell;
   };
 
   environment = {
@@ -137,6 +137,11 @@
       gnome-maps
       gnome-music
       gnome-weather
+      rygel
+      gnome-color-manager
+    ];
+    shells = [
+      pkgs.nushell
     ];
   };
 

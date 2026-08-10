@@ -42,6 +42,7 @@ in
   programs = {
     noctalia.enable = true;
     bash.enable = true;
+    nushell.enable = true;
     git = import programs/git.nix;
     ssh = import programs/ssh.nix;
     starship = import programs/starship.nix;
