@@ -1,10 +1,4 @@
 { inputs, config, pkgs, ... }: {
-  imports = [
-    ./hardware-configuration.nix
-    inputs.home-manager.nixosModules.default
-    inputs.noctalia-greeter.nixosModules.default
-  ];
-
   nix = {
     settings = {
       experimental-features = [
@@ -60,11 +54,31 @@
     zswap.enable = true;
   };
 
+  sops = {
+    defaultSopsFile = ./secrets.yaml;
+    secrets = {
+      cu-vpn-password = {};
+      cu-vpn-duo = {};  
+    };
+  };
+
   networking = {
     hostName = "nixos";
     networkmanager = {
       enable = true;
       plugins = [ pkgs.networkmanager-openconnect ];
+      ensureProfiles.secrets.entries = let
+        cu-vpn-entry = key: secretsKey: {
+          matchId = "CU VPN";
+          matchSetting = "vpn";
+          matchType = "vpn";
+          inherit key;
+          file = config.sops.secrets.${secretsKey}.path;
+        };
+      in [
+        (cu-vpn-entry "form:main:password" "cu-vpn-password")
+        (cu-vpn-entry "form:main:secondary_password" "cu-vpn-duo")
+      ];
     };
     firewall = {
       allowedTCPPorts = [ 57621 ];

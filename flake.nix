@@ -20,13 +20,23 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     todo.url = "github:nlizmi/todo";
   };
 
   outputs = inputs: {
     nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
-      modules = [ ./configuration.nix ];
+      modules = [
+        ./configuration.nix
+        ./hardware-configuration.nix
+        inputs.home-manager.nixosModules.default
+        inputs.noctalia-greeter.nixosModules.default
+        inputs.sops-nix.nixosModules.sops
+      ];
     };
   };
 }
