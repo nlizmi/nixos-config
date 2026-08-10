@@ -130,6 +130,13 @@
       yelp
       gnome-console
       epiphany
+      gnome-clocks
+      gnome-calendar
+      gnome-characters
+      gnome-contacts
+      gnome-maps
+      gnome-music
+      gnome-weather
     ];
   };
 
