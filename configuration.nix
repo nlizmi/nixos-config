@@ -2,6 +2,7 @@
   imports = [
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.default
+    inputs.noctalia-greeter.nixosModules.default
   ];
 
   nix = {
@@ -98,7 +99,7 @@
         variant = "";
       };
     };
-    displayManager.gdm.enable = true;
+    # displayManager.gdm.enable = true;
     desktopManager.gnome.enable = true;
     printing.enable = true;
     pulseaudio.enable = false;
@@ -144,6 +145,7 @@
       libraries = pkgs.steam-run.args.multiPkgs pkgs;
     };
     niri.enable = true;
+    noctalia-greeter.enable = true;
   };
 
   virtualisation.podman = {

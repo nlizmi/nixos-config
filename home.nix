@@ -42,7 +42,7 @@ in
     starship = import programs/starship.nix;
     ghostty = import programs/ghostty.nix;
     zed-editor.enable = true;
-    vscode = import programs/vscode.nix { inherit pkgs; };
+    vscode.enable = true;
     helix = import programs/helix.nix;
     distrobox.enable = true;
     # uv.enable = true;
