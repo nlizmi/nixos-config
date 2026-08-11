@@ -35,7 +35,7 @@ in
     ];
     sessionVariables.NIXOS_OZONE_WL = "1";
     file.".icons/Posy_Cursor_Black" = {
-      source = icons/Posy_Cursor_Black;
+      source = .icons/Posy_Cursor_Black;
       recursive = true;
     };
   };
@@ -67,6 +67,7 @@ in
       enable = true;
       settings.default = [ "ghostty" ];
     };
-    configFile."niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/niri/config.kdl";
+    configFile."niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/.config/niri/config.kdl";
+    configFile."noctalia/palettes/Greenflow.json".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/.config/noctalia/palettes/Greenflow.json";
   };
 }

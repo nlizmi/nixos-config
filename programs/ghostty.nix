@@ -18,7 +18,7 @@
       "4=${colors.periwinkle}"
       "5=${colors.purple}"
       "6=${colors.sky}"
-      "7=${colors.mint}"
+      "7=${colors.white}"
       "8=${colors.med}"
       "9=${colors.vermillion}"
       "10=${colors.lime}"
