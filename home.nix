@@ -9,6 +9,8 @@ in
     inputs.noctalia.homeModules.default
   ];
 
+  wayland.windowManager.niri.enable = true;
+
   home = {
     inherit username;
     homeDirectory = "/home/${username}";
