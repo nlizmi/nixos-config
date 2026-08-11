@@ -2,7 +2,6 @@
 let
   username = "nlizmi";
   sys = pkgs.stdenv.hostPlatform.system;
-  symlink = config.lib.file.mkOutOfStoreSymlink;
 in
 {
   imports = [
@@ -68,6 +67,6 @@ in
       enable = true;
       settings.default = [ "ghostty" ];
     };
-    configFile."niri/config.kdl".source = symlink niri/config.kdl;
+    configFile."niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/niri/config.kdl";
   };
 }
