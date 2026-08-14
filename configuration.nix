@@ -135,7 +135,9 @@
       gnome-color-manager
     ];
     shells = [
+      pkgs.bash
       pkgs.nushell
+      pkgs.fish
     ];
   };
 

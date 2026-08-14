@@ -16,7 +16,7 @@ in
     stateVersion = "25.11";
     packages = with pkgs; [
       wl-clipboard
-      wget
+      hyprpicker
       ffmpeg
       gnome-tweaks
       gnome-boxes
@@ -24,7 +24,7 @@ in
       siril
       zotero
       spotify
-      aseprite
+      # aseprite
       # rustc rust-analyzer
       # gnumake gdb pkg-config
       python3
@@ -44,6 +44,7 @@ in
     noctalia.enable = true;
     bash.enable = true;
     nushell.enable = true;
+    fish.enable = true;
     git = import programs/git.nix;
     ssh = import programs/ssh.nix;
     starship = import programs/starship.nix;
@@ -67,7 +68,15 @@ in
       enable = true;
       settings.default = [ "ghostty" ];
     };
-    configFile."niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/.config/niri/config.kdl";
-    configFile."noctalia/palettes/Greenflow.json".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/.config/noctalia/palettes/Greenflow.json";
+    configFile = let
+      cwd = builtins.toString ./.;
+      symlink = filepath: {
+        ${filepath}.source = config.lib.file.mkOutOfStoreSymlink "${cwd}/.config/${filepath}";
+      };
+    in
+    builtins.foldl' (acc: filepath: acc // symlink filepath) {} [
+      "niri/config.kdl"
+      "noctalia/palettes/Greenflow.json"
+    ];
   };
 }
