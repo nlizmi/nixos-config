@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, ... }:
+{ inputs, config, pkgs, lib, ... }:
 let
   username = "nlizmi";
   sys = pkgs.stdenv.hostPlatform.system;
@@ -34,10 +34,9 @@ in
       inputs.todo.packages.${sys}.default
     ];
     sessionVariables.NIXOS_OZONE_WL = "1";
-    file.".icons/Posy_Cursor_Black" = {
-      source = .icons/Posy_Cursor_Black;
-      recursive = true;
-    };
+    activation.symlinkDotfiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      ${pkgs.nushell}/bin/nu /etc/nixos/symlink.nu
+    '';
   };
 
   programs = {
@@ -63,20 +62,8 @@ in
     home-manager.enable = true;
   };
 
-  xdg = {
-    terminal-exec = {
-      enable = true;
-      settings.default = [ "ghostty" ];
-    };
-    configFile = let
-      cwd = builtins.toString ./.;
-      symlink = filepath: {
-        ${filepath}.source = config.lib.file.mkOutOfStoreSymlink "${cwd}/.config/${filepath}";
-      };
-    in
-    builtins.foldl' (acc: filepath: acc // symlink filepath) {} [
-      "niri/config.kdl"
-      "noctalia/palettes/Greenflow.json"
-    ];
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [ "ghostty" ];
   };
 }
