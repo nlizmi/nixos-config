@@ -20,7 +20,10 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    todo.url = "github:nlizmi/todo";
+    todo = {
+      url = "github:nlizmi/todo";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: {
