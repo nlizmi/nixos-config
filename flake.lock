@@ -176,11 +176,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787623516,
-        "narHash": "sha256-/+cM3fSA74cgzwr8KNE3nsY+5M66E3iESFDmhSOfXzM=",
+        "lastModified": 1787693840,
+        "narHash": "sha256-N3pEAPvLQr2XtVjQXRBXyf7TkTwu5yEZcnvfrXRz9ns=",
         "owner": "nlizmi",
         "repo": "todo",
-        "rev": "353b507d9cf3b769535d364278587a9d4bf5cce5",
+        "rev": "c792900270811262c7180dbe087352ec9440697a",
         "type": "github"
       },
       "original": {
