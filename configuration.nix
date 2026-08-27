@@ -94,7 +94,10 @@
     };
     # displayManager.gdm.enable = true;
     desktopManager.gnome.enable = true;
-    printing.enable = true;
+    printing = {
+      enable = true;
+      drivers = [ pkgs.hplip ];
+    };
     pulseaudio.enable = false;
     pipewire = {
       enable = true;
@@ -103,6 +106,11 @@
       pulse.enable = true;
     };
     openssh.enable = true;
+    avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
+    };
   };
 
   security.rtkit.enable = true;

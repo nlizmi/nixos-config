@@ -16,6 +16,7 @@ in
     stateVersion = "25.11";
     packages = with pkgs; [
       wl-clipboard
+      wl-mirror
       hyprpicker
       ffmpeg
       gnome-tweaks
