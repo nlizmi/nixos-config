@@ -52,6 +52,7 @@ in
     zed-editor.enable = true;
     vscode.enable = true;
     helix = import programs/helix.nix;
+    obsidian.enable = true;
     distrobox.enable = true;
     # uv.enable = true;
     # cargo.enable = true;
