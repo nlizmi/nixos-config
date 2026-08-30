@@ -169,4 +169,8 @@
     enable = true;
     dockerCompat = true;
   };
+
+  fonts.packages = with pkgs; [
+    nerd-fonts._0xproto
+  ];
 }
