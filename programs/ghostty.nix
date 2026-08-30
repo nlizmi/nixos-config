@@ -3,6 +3,7 @@
   settings = {
     cursor-style = "bar";
     theme = "greenflow";
+    font-family = "0xProto Nerd Font";
   };
   themes.greenflow = let
     colors = import ../data/greenflow.nix;
