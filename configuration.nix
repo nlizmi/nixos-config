@@ -92,7 +92,7 @@
         variant = "";
       };
     };
-    # displayManager.gdm.enable = true;
+    displayManager.noctalia-greeter.enable = true;
     desktopManager.gnome.enable = true;
     printing = {
       enable = true;
@@ -161,7 +161,6 @@
       libraries = pkgs.steam-run.args.multiPkgs pkgs;
     };
     niri.enable = true;
-    noctalia-greeter.enable = true;
     nm-applet.enable = true;
   };
 

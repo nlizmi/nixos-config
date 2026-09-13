@@ -30,7 +30,7 @@ in
       # gnumake gdb pkg-config
       python3
       inkscape
-      freecad
+      # freecad
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];
@@ -54,9 +54,10 @@ in
     helix = import programs/helix.nix;
     obsidian.enable = true;
     distrobox.enable = true;
-    # uv.enable = true;
-    # cargo.enable = true;
-    # gcc.enable = true;
+    uv.enable = true;
+    ty.enable = true;
+    cargo.enable = true;
+    gcc.enable = true;
     direnv = import programs/direnv.nix;
     devenv.enable = true;
     prismlauncher.enable = true;
