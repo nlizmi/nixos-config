@@ -71,9 +71,9 @@ in
     "ui.help" = { fg = "lime"; bg = "darker"; };
     "ui.window" = "lime";
     "ui.highlight" = "lime";
-    "ui.virtual.inlay-hint" = { fg = "med"; bg = "darker"; };
-    "ui.virtual.inlay-hint.parameter" = "periwinkle";
-    "ui.virtual.inlay-hint.type" = "sky";
+    "ui.virtual.inlay-hint" = { fg = "bright"; bg = "darker"; };
+    "ui.virtual.inlay-hint.parameter" = { fg = "periwinkle"; bg = "darker"; };
+    "ui.virtual.inlay-hint.type" = { fg = "sky"; bg = "darker"; };
     "error" = "vermillion";
     "warning" = "orange";
     "info" = "sky";
