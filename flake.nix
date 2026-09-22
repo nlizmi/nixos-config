@@ -24,6 +24,10 @@
       url = "github:nlizmi/todo";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    septabee = {
+      url = "github:Ap6661/septabee-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: {
@@ -34,6 +38,7 @@
         ./hardware-configuration.nix
         inputs.home-manager.nixosModules.default
         inputs.noctalia-greeter.nixosModules.default
+        inputs.septabee.nixosModules.default
       ];
     };
   };

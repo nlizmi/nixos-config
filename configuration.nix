@@ -162,6 +162,7 @@
     };
     niri.enable = true;
     nm-applet.enable = true;
+    septabee.enable = true;
   };
 
   virtualisation.podman = {

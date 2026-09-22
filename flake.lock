@@ -148,8 +148,29 @@
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
+        "septabee": "septabee",
         "todo": "todo",
         "zen-browser": "zen-browser"
+      }
+    },
+    "septabee": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1789837987,
+        "narHash": "sha256-0HdFSwk238B3DbjcsDJEduV/Cx+BKtAMgou3ayoOecs=",
+        "owner": "Ap6661",
+        "repo": "septabee-flake",
+        "rev": "45644716dd770234a0dfe8d2f525a174aa64e70a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Ap6661",
+        "repo": "septabee-flake",
+        "type": "github"
       }
     },
     "systems": {
