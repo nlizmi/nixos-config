@@ -65,6 +65,8 @@ in
     home-manager.enable = true;
   };
 
+  services.mpris-proxy.enable = true;
+
   xdg.terminal-exec = {
     enable = true;
     settings.default = [ "ghostty" ];
