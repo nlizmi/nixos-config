@@ -111,9 +111,14 @@
       nssmdns4 = true;
       openFirewall = true;
     };
+    howdy.enable = true;
+    linux-enable-ir-emitter.enable = true;
   };
 
-  security.rtkit.enable = true;
+  security = {
+    rtkit.enable = true;
+    pam.howdy.enable = false;
+  };
 
   users.users = {
     nlizmi = {
