@@ -1,7 +1,7 @@
 {
   enable = true;
   settings = {
-    add_newline = true;
+    command_timeout = 1000;
     directory = {
       truncate_to_repo = false;
       truncation_length = 0;
