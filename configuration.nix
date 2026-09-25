@@ -115,14 +115,17 @@
 
   security.rtkit.enable = true;
 
-  users.users.nlizmi = {
-    isNormalUser = true;
-    description = "Nolan Lizmi";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
-    shell = pkgs.nushell;
+  users.users = {
+    nlizmi = {
+      isNormalUser = true;
+      description = "Nolan Lizmi";
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+      ];
+      shell = pkgs.nushell;
+    };
+    root.shell = pkgs.nushell;
   };
 
   environment = {
