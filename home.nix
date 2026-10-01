@@ -49,6 +49,7 @@ in
     ssh = import programs/ssh.nix;
     starship = import programs/starship.nix;
     ghostty = import programs/ghostty.nix;
+    libreoffice.enable = true;
     zed-editor.enable = true;
     vscode.enable = true;
     helix = import programs/helix.nix;

@@ -49,9 +49,18 @@
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
+      timeout = 3;
     };
     kernelPackages = pkgs.linuxPackages_latest;
     zswap.enable = true;
+    consoleLogLevel = 3;
+    initrd.verbose = false;
+    kernelParams = [
+      "quiet"
+      "rd.udev.log_level=3"
+      "rd.systemd.show_status=auto"
+    ];
+    plymouth.enable = true;
   };
 
   networking = {
@@ -180,5 +189,7 @@
 
   fonts.packages = with pkgs; [
     nerd-fonts._0xproto
+    helvetica-neue-lt-std
+    arkpandora_ttf
   ];
 }
