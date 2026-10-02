@@ -4,10 +4,6 @@ let
   sys = pkgs.stdenv.hostPlatform.system;
 in
 {
-  imports = [
-    inputs.noctalia.homeModules.default
-  ];
-
   wayland.windowManager.niri.enable = true;
 
   home = {
@@ -18,17 +14,15 @@ in
       wl-clipboard
       wl-mirror
       hyprpicker
+      wget
       ffmpeg
-      gnome-tweaks
-      gnome-boxes
+      # gnome-boxes
       blender
-      siril
-      zotero
+      # siril
+      # zotero
       spotify
       # aseprite
-      # rustc rust-analyzer
-      # gnumake gdb pkg-config
-      python3
+      # python3
       inkscape
       # freecad
       inputs.zen-browser.packages.${sys}.default
@@ -58,9 +52,7 @@ in
     uv.enable = true;
     ty.enable = true;
     cargo.enable = true;
-    gcc.enable = true;
     direnv = import programs/direnv.nix;
-    devenv.enable = true;
     prismlauncher.enable = true;
     discord.enable = true;
     home-manager.enable = true;

@@ -5,12 +5,6 @@
         "nix-command"
         "flakes"
       ];
-      extra-substituters = [
-        "https://noctalia.cachix.org"
-      ];
-      extra-trusted-public-keys = [
-        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-      ];
     };
     gc = {
       automatic = true;
@@ -129,17 +123,16 @@
     pam.howdy.enable = false;
   };
 
-  users.users = {
-    nlizmi = {
+  users = {
+    users.nlizmi = {
       isNormalUser = true;
       description = "Nolan Lizmi";
       extraGroups = [
         "networkmanager"
         "wheel"
       ];
-      shell = pkgs.nushell;
     };
-    root.shell = pkgs.nushell;
+    defaultUserShell = pkgs.nushell;
   };
 
   environment = {
@@ -189,7 +182,6 @@
 
   fonts.packages = with pkgs; [
     nerd-fonts._0xproto
-    helvetica-neue-lt-std
     arkpandora_ttf
   ];
 }
