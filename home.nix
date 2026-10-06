@@ -48,6 +48,7 @@ in
     vscode.enable = true;
     helix = import programs/helix.nix;
     obsidian.enable = true;
+    pandoc.enable = true;
     distrobox.enable = true;
     uv.enable = true;
     ty.enable = true;
