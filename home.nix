@@ -26,6 +26,7 @@ in
       inkscape
       # freecad
       krita
+      kalamine
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];
