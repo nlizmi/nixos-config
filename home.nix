@@ -25,6 +25,7 @@ in
       # python3
       inkscape
       # freecad
+      krita
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];

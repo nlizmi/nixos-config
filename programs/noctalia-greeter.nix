@@ -7,7 +7,8 @@
       hide_logo = true;
     };
     clock = {
-      time_format = "%-I:%M %P";
+      position = "bottom-left";
+      time_format = "{:%-I:%M %P}";
       date_format = "%A, %B %-d";
     };
   };
