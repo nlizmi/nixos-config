@@ -114,8 +114,8 @@
       nssmdns4 = true;
       openFirewall = true;
     };
-    howdy.enable = true;
-    linux-enable-ir-emitter.enable = true;
+    # howdy.enable = true;
+    # linux-enable-ir-emitter.enable = true;
   };
 
   security = {

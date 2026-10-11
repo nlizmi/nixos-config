@@ -27,6 +27,7 @@ in
       # freecad
       krita
       kalamine
+      warp
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];
