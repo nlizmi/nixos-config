@@ -6,7 +6,19 @@ in
 {
   wayland.windowManager.niri.enable = true;
 
-  home = {
+  home = let
+    zen = inputs.zen-browser.packages.${sys};
+    unwrapped = if zen.zen-browser-unwrapped.version == "1.23.3b"
+    then
+      zen.zen-browser-unwrapped.override {
+        hash = "sha256-uyBF0+IWVNQP6EElAJLurf0sH8gx7vtQkiJ3PIvcoUk=";
+      }
+    else
+      zen.zen-browser-unwrapped;
+    zen-pkg = pkgs.callPackage "${inputs.zen-browser}/zen-browser.nix" {
+      zen-browser-unwrapped = unwrapped;
+    };
+  in {
     inherit username;
     homeDirectory = "/home/${username}";
     stateVersion = "25.11";
@@ -19,7 +31,7 @@ in
       # gnome-boxes
       blender
       # siril
-      # zotero
+      zotero
       spotify
       # aseprite
       # python3
@@ -28,7 +40,8 @@ in
       krita
       kalamine
       warp
-      inputs.zen-browser.packages.${sys}.default
+      # inputs.zen-browser.packages.${sys}.default
+      zen-pkg
       inputs.todo.packages.${sys}.default
     ];
     sessionVariables.NIXOS_OZONE_WL = "1";

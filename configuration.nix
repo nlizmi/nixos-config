@@ -21,7 +21,12 @@
   };
 
   nixpkgs = {
-    config.allowUnfree = true;
+    config = {
+      allowUnfree = true;
+      permittedInsecurePackages = [
+        "firefox-esr-140-bin-unwrapped-140.17.0esr"
+      ];
+    };
     overlays = [ inputs.nix-vscode-extensions.overlays.default ];
   };
 
@@ -47,14 +52,6 @@
     };
     kernelPackages = pkgs.linuxPackages_latest;
     zswap.enable = true;
-    consoleLogLevel = 3;
-    initrd.verbose = false;
-    kernelParams = [
-      "quiet"
-      "rd.udev.log_level=3"
-      "rd.systemd.show_status=auto"
-    ];
-    plymouth.enable = true;
   };
 
   networking = {
