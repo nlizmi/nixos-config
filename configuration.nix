@@ -96,7 +96,7 @@
     desktopManager.gnome.enable = true;
     printing = {
       enable = true;
-      drivers = [ pkgs.hplip ];
+      # drivers = [ pkgs.hplip ];
     };
     pulseaudio.enable = false;
     pipewire = {
