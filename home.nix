@@ -52,6 +52,7 @@ in
 
   programs = {
     noctalia.enable = true;
+    # umbriel = import programs/umbriel.nix;
     bash.enable = true;
     nushell.enable = true;
     fish.enable = true;
