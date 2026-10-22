@@ -30,7 +30,8 @@ in
       ffmpeg
       # gnome-boxes
       blender
-      # siril
+      siril
+      darktable
       zotero
       spotify
       # aseprite
@@ -38,7 +39,7 @@ in
       inkscape
       # freecad
       krita
-      kalamine
+      # kalamine
       warp
       # inputs.zen-browser.packages.${sys}.default
       zen-pkg
