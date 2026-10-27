@@ -55,7 +55,7 @@ in
     noctalia.enable = true;
     # umbriel = import programs/umbriel.nix;
     bash.enable = true;
-    nushell.enable = true;
+    nushell = import programs/nushell.nix;
     fish.enable = true;
     git = import programs/git.nix;
     ssh = import programs/ssh.nix;
