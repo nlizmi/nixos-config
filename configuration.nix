@@ -1,31 +1,16 @@
 { inputs, config, pkgs, ... }: {
-  nix = {
-    settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-    # gc = {
-    #   automatic = true;
-    #   dates = "daily";
-    # };
-    # optimise = {
-    #   automatic = true;
-    #   dates = "daily";
-    # };
-  };
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
  
-  system = {
-    stateVersion = "25.11";
-  };
+  system.stateVersion = "25.11";
 
-  nixpkgs = {
-    config = {
-      allowUnfree = true;
-      permittedInsecurePackages = [
-        "firefox-esr-140-bin-unwrapped-140.17.0esr"
-      ];
-    };
-    # overlays = [ inputs.nix-vscode-extensions.overlays.default ];
+  nixpkgs.config = {
+    allowUnfree = true;
+    permittedInsecurePackages = [
+      "firefox-esr-140-bin-unwrapped-140.17.0esr"
+    ];
   };
 
   home-manager = {
@@ -99,8 +84,10 @@
     pulseaudio.enable = false;
     pipewire = {
       enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
+      alsa = {
+        enable = true;
+        support32Bit = true;
+      };
       pulse.enable = true;
     };
     openssh.enable = true;
@@ -152,16 +139,9 @@
   };
 
   programs = {
-    steam = {
-      enable = true;
-      remotePlay.openFirewall = true;
-      dedicatedServer.openFirewall = true;
-      localNetworkGameTransfers.openFirewall = true;
-    };
-    nix-ld = {
-      enable = true;
-      libraries = pkgs.steam-run.args.multiPkgs pkgs;
-    };
+    steam = import programs/steam.nix;
+    nix-ld = import programs/nix-ld.nix pkgs;
+    nh = import programs/nh.nix;
     niri.enable = true;
     nm-applet.enable = true;
     septabee.enable = true;
