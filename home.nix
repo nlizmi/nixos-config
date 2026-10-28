@@ -71,7 +71,7 @@ in
     uv.enable = true;
     ty.enable = true;
     cargo.enable = true;
-    direnv = import programs/direnv.nix;
+    direnv.enable = true;
     prismlauncher.enable = true;
     discord.enable = true;
     home-manager.enable = true;
