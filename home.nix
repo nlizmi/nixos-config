@@ -30,7 +30,7 @@ in
       ffmpeg
       # gnome-boxes
       blender
-      siril
+      # siril
       darktable
       zotero
       spotify

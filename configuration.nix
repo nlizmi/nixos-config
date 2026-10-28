@@ -1,19 +1,17 @@
 { inputs, config, pkgs, ... }: {
   nix = {
-    settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-    };
-    gc = {
-      automatic = true;
-      dates = "daily";
-    };
-    optimise = {
-      automatic = true;
-      dates = "daily";
-    };
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    # gc = {
+    #   automatic = true;
+    #   dates = "daily";
+    # };
+    # optimise = {
+    #   automatic = true;
+    #   dates = "daily";
+    # };
   };
  
   system = {
@@ -27,7 +25,7 @@
         "firefox-esr-140-bin-unwrapped-140.17.0esr"
       ];
     };
-    overlays = [ inputs.nix-vscode-extensions.overlays.default ];
+    # overlays = [ inputs.nix-vscode-extensions.overlays.default ];
   };
 
   home-manager = {
@@ -115,10 +113,7 @@
     # linux-enable-ir-emitter.enable = true;
   };
 
-  security = {
-    rtkit.enable = true;
-    pam.howdy.enable = false;
-  };
+  security.rtkit.enable = true;
 
   users = {
     users.nlizmi = {
