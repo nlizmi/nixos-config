@@ -11,10 +11,6 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # nix-vscode-extensions = {
-    #   url = "github:nix-community/nix-vscode-extensions";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
     todo = {
       url = "github:nlizmi/todo";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -37,6 +33,7 @@
         ./hardware-configuration.nix
         inputs.home-manager.nixosModules.default
         inputs.septabee.nixosModules.default
+        # inputs.umbriel.nixosModules.default
 
         # {
         #   home-manager.users.nlizmi.imports = [

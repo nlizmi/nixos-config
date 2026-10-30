@@ -39,10 +39,8 @@ in
       select = no-arrows;
     };
   };
-  themes.greenflow = let
-    colors = import ../data/greenflow.nix;
-  in {
-    palette = colors;
+  themes.greenflow = {
+    palette = import ../data/greenflow.nix;
     "ui.background" = { fg = "lime"; bg = "dark"; };
     "ui.background.separator" = "lime";
     "ui.text" = "brighter";

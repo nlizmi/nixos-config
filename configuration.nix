@@ -1,8 +1,14 @@
 { inputs, config, pkgs, ... }: {
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix = {
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    optimise = {
+      automatic = true;
+      dates = "03:45";
+    };
+  };
  
   system.stateVersion = "25.11";
 
@@ -50,36 +56,19 @@
   };
 
   time.timeZone = "America/New_York";
-
-  i18n = {
-    defaultLocale = "en_US.UTF-8";
-    extraLocaleSettings = {
-      LC_ADDRESS = "en_US.UTF-8";
-      LC_IDENTIFICATION = "en_US.UTF-8";
-      LC_MEASUREMENT = "en_US.UTF-8";
-      LC_MONETARY = "en_US.UTF-8";
-      LC_NAME = "en_US.UTF-8";
-      LC_NUMERIC = "en_US.UTF-8";
-      LC_PAPER = "en_US.UTF-8";
-      LC_TELEPHONE = "en_US.UTF-8";
-      LC_TIME = "en_US.UTF-8";
-    };
-  };
+  i18n.defaultLocale = "en_US.UTF-8";
 
   services = {
     xserver = {
       enable = true;
-      excludePackages = with pkgs; [ xterm ];
-      xkb = {
-        layout = "us";
-        variant = "";
-      };
+      excludePackages = [ pkgs.xterm ];
+      xkb.layout = "us";
     };
     displayManager.noctalia-greeter = import programs/noctalia-greeter.nix;
     desktopManager.gnome.enable = true;
     printing = {
       enable = true;
-      # drivers = [ pkgs.hplip ];
+      drivers = [ pkgs.hplip ];
     };
     pulseaudio.enable = false;
     pipewire = {
@@ -96,8 +85,6 @@
       nssmdns4 = true;
       openFirewall = true;
     };
-    # howdy.enable = true;
-    # linux-enable-ir-emitter.enable = true;
   };
 
   security.rtkit.enable = true;
