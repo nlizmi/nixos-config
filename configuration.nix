@@ -116,8 +116,6 @@
       gnome-music
       gnome-weather
       gnome-color-manager
-      showtime
-      decibels
     ];
     shells = [
       pkgs.bash

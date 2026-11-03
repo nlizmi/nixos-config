@@ -26,7 +26,7 @@ in
       krita
       # kalamine
       warp
-      celluloid
+      # celluloid
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];
