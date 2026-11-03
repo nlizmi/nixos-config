@@ -6,19 +6,7 @@ in
 {
   wayland.windowManager.niri.enable = true;
 
-  home = let
-    zen = inputs.zen-browser.packages.${sys};
-    unwrapped = if zen.zen-browser-unwrapped.version == "1.23.3b"
-    then
-      zen.zen-browser-unwrapped.override {
-        hash = "sha256-uyBF0+IWVNQP6EElAJLurf0sH8gx7vtQkiJ3PIvcoUk=";
-      }
-    else
-      zen.zen-browser-unwrapped;
-    zen-pkg = pkgs.callPackage "${inputs.zen-browser}/zen-browser.nix" {
-      zen-browser-unwrapped = unwrapped;
-    };
-  in {
+  home = {
     inherit username;
     homeDirectory = "/home/${username}";
     stateVersion = "25.11";
@@ -28,21 +16,18 @@ in
       hyprpicker
       wget
       ffmpeg
-      # gnome-boxes
       blender
       # siril
       darktable
       zotero
       spotify
-      # aseprite
-      # python3
       inkscape
       # freecad
       krita
       # kalamine
       warp
-      # inputs.zen-browser.packages.${sys}.default
-      zen-pkg
+      celluloid
+      inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];
     sessionVariables.NIXOS_OZONE_WL = "1";

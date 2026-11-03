@@ -115,8 +115,9 @@
       gnome-maps
       gnome-music
       gnome-weather
-      rygel
       gnome-color-manager
+      showtime
+      decibels
     ];
     shells = [
       pkgs.bash
