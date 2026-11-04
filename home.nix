@@ -41,7 +41,6 @@ in
     # umbriel = import programs/umbriel.nix;
     bash.enable = true;
     nushell = import programs/nushell.nix;
-    fish.enable = true;
     git = import programs/git.nix;
     ssh = import programs/ssh.nix;
     starship = import programs/starship.nix;

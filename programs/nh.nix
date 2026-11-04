@@ -1,6 +1,6 @@
 {
   enable = true;
-  flake = builtins.toString ./.;
+  flake = "/etc/nixos";
   clean = {
     enable = true;
     extraArgs = "--keep 3";

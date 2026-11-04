@@ -110,17 +110,14 @@
       epiphany
       gnome-clocks
       gnome-calendar
-      gnome-characters
       gnome-contacts
       gnome-maps
-      gnome-music
       gnome-weather
       gnome-color-manager
     ];
     shells = [
       pkgs.bash
       pkgs.nushell
-      pkgs.fish
     ];
   };
 
