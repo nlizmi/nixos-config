@@ -27,7 +27,7 @@ in
       # kalamine
       warp
       # celluloid
-      discord
+      legcord
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];
