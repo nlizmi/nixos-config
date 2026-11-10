@@ -27,6 +27,7 @@ in
       # kalamine
       warp
       # celluloid
+      discord
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];
@@ -57,7 +58,6 @@ in
     cargo.enable = true;
     direnv.enable = true;
     prismlauncher.enable = true;
-    discord.enable = true;
     home-manager.enable = true;
   };
 
