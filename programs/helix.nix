@@ -32,6 +32,7 @@ pkgs: {
   settings = {
     theme = "greenflow";
     editor = {
+      soft-wrap.enable = true;
       bufferline = "always";
       color-modes = true;
       line-number = "relative";

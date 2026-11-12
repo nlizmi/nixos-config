@@ -28,7 +28,6 @@ in
       warp
       # celluloid
       legcord
-      meowpdf
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];
@@ -53,6 +52,7 @@ in
     helix = import programs/helix.nix pkgs;
     obsidian.enable = true;
     pandoc.enable = true;
+    zathura.enable = true;
     distrobox.enable = true;
     uv.enable = true;
     ty.enable = true;

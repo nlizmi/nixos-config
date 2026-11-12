@@ -114,6 +114,7 @@
       gnome-maps
       gnome-weather
       gnome-color-manager
+      papers
     ];
     shells = [
       pkgs.bash
