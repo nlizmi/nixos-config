@@ -28,6 +28,7 @@ in
       warp
       # celluloid
       legcord
+      meowpdf
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
     ];
@@ -45,11 +46,11 @@ in
     git = import programs/git.nix;
     ssh = import programs/ssh.nix;
     starship = import programs/starship.nix;
-    ghostty = import programs/ghostty.nix;
+    kitty = import programs/kitty.nix;
     libreoffice.enable = true;
     zed-editor.enable = true;
     vscode.enable = true;
-    helix = import programs/helix.nix;
+    helix = import programs/helix.nix pkgs;
     obsidian.enable = true;
     pandoc.enable = true;
     distrobox.enable = true;

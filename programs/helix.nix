@@ -10,9 +10,25 @@ let
     end = "no_op";
   };
 in
-{
+pkgs: {
   enable = true;
   defaultEditor = true;
+  extraPackages = with pkgs; [
+    texlab
+    texliveFull
+  ];
+  languages.language-server.texlab = {
+    command = "texlab";
+    config.texlab.build = {
+      onSave = true;
+      executable = "latexmk";
+      args = [
+        "-xelatex"
+        "-interaction=nonstopmode"
+        "%f"
+      ];
+    };
+  };
   settings = {
     theme = "greenflow";
     editor = {
