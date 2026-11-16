@@ -15,6 +15,7 @@ in
       wl-mirror
       hyprpicker
       wget
+      unzip
       ffmpeg
       blender
       # siril
