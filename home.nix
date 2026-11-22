@@ -33,6 +33,7 @@ in
     ];
     sessionVariables.NIXOS_OZONE_WL = "1";
     pointerCursor = {
+      enable = true;
       name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
       size = 32;
@@ -44,6 +45,7 @@ in
   programs = {
     noctalia = import programs/noctalia.nix;
     umbriel = import programs/umbriel.nix;
+    luciole.enable = true;
     bash.enable = true;
     nushell = import programs/nushell.nix;
     git = import programs/git.nix;
