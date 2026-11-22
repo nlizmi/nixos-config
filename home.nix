@@ -32,6 +32,13 @@ in
       inputs.todo.packages.${sys}.default
     ];
     sessionVariables.NIXOS_OZONE_WL = "1";
+    pointerCursor = {
+      name = "Adwaita";
+      package = pkgs.adwaita-icon-theme;
+      size = 32;
+      gtk.enable = true;
+      x11.enable = true;
+    };
   };
 
   programs = {
@@ -61,9 +68,6 @@ in
   };
 
   services.mpris-proxy.enable = true;
-
-  xdg.terminal-exec = {
-    enable = true;
-    settings.default = [ "ghostty" ];
-  };
+  xdg.terminal-exec.enable = true;
+  gtk.enable = true;
 }
