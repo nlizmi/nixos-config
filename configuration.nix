@@ -1,9 +1,17 @@
 { inputs, config, pkgs, ... }: {
   nix = {
-    settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
+    settings = {
+      extra-substituters = [
+        "https://noctalia.cachix.org"
+      ];
+      extra-trusted-public-keys = [
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="        
+      ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+    };
     optimise = {
       automatic = true;
       dates = "03:45";
@@ -126,8 +134,9 @@
     steam = import programs/steam.nix;
     nix-ld = import programs/nix-ld.nix pkgs;
     nh = import programs/nh.nix;
-    niri.enable = true;
+    umbriel.enable = true;
     nm-applet.enable = true;
+    kdeconnect.enable = true;
     septabee.enable = true;
   };
 

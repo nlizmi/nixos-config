@@ -4,8 +4,6 @@ let
   sys = pkgs.stdenv.hostPlatform.system;
 in
 {
-  wayland.windowManager.niri.enable = true;
-
   home = {
     inherit username;
     homeDirectory = "/home/${username}";
@@ -14,6 +12,7 @@ in
       wl-clipboard
       wl-mirror
       hyprpicker
+      zenity
       wget
       unzip
       ffmpeg
@@ -33,18 +32,16 @@ in
       inputs.todo.packages.${sys}.default
     ];
     sessionVariables.NIXOS_OZONE_WL = "1";
-    activation.symlinkDotfiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      ${pkgs.nushell}/bin/nu /etc/nixos/symlink.nu
-    '';
   };
 
   programs = {
-    noctalia.enable = true;
-    # umbriel = import programs/umbriel.nix;
+    noctalia = import programs/noctalia.nix;
+    umbriel = import programs/umbriel.nix;
     bash.enable = true;
     nushell = import programs/nushell.nix;
     git = import programs/git.nix;
     ssh = import programs/ssh.nix;
+    btop.enable = true;
     starship = import programs/starship.nix;
     kitty = import programs/kitty.nix;
     libreoffice.enable = true;

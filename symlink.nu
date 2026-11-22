@@ -29,6 +29,6 @@ def symlink-home2repo [dirname: string] {
 }
 
 def main [] {
-  symlink-home2repo .config
-  symlink-home2repo .icons
+  # symlink-home2repo .config
+  # symlink-home2repo .icons
 }

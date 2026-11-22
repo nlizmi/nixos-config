@@ -19,10 +19,7 @@
       url = "github:Ap6661/septabee-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # umbriel = {
-    #   url = "github:noctalia-dev/umbriel";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };
 
   outputs = inputs: {
@@ -33,13 +30,13 @@
         ./hardware-configuration.nix
         inputs.home-manager.nixosModules.default
         inputs.septabee.nixosModules.default
-        # inputs.umbriel.nixosModules.default
+        inputs.umbriel.nixosModules.default
 
-        # {
-        #   home-manager.users.nlizmi.imports = [
-        #     inputs.umbriel.homeModules.default
-        #   ];
-        # }
+        {
+          home-manager.users.nlizmi.imports = [
+            inputs.umbriel.homeModules.default
+          ];
+        }
       ];
     };
   };
