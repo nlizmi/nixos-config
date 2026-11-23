@@ -20,7 +20,7 @@ in
       # siril
       darktable
       zotero
-      spotify
+      spotifast
       inkscape
       # freecad
       krita

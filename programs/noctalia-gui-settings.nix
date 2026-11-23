@@ -379,7 +379,7 @@ let
     theme = {
       community_palette = "Oxide";
       source = "custom";
-      templates.builtin_ids = [ "btop" "gtk3" "gtk4" "kcolorscheme" "luciole" "qt" ];
+      templates.builtin_ids = [ "btop" "kcolorscheme" "luciole" ];
       wallpaper_scheme = "soft";
     };
     weather = {
