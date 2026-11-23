@@ -308,13 +308,17 @@ let
       "avivbintangaringga/nix-monitor" = {
         clean_command = "nh clean all --keep 3";
         close_on_enter = false;
+        generation_check_interval = 10;
         optimize_command = "nix store optimise";
+        system_stats_check_duration_threshold = 5;
+        system_stats_check_interval = 10;
+        update_check_duration_threshold = 1;
         update_command = "nix flake update --flake /etc/nixos; nh os switch";
       };
       "dmopp/settings-to-nix" = {
         panel_open_near_click = true;
         panel_position = "auto";
-        target_path = "/etc/nixos/programs/noctalia-gui-settings.nix";
+        target_path = "/etc/nixos/data/noctalia-gui-settings.nix";
       };
       "icefish/phone-connect".battery_display = "hidden";
       "mindnbytes/nix-status" = {
@@ -350,8 +354,8 @@ let
           "kitty"
           "dev.noctalia.luciole"
           "code"
-          "spotify"
           "md.obsidian.Obsidian"
+          "spotifast"
         ];
         show_session_button = false;
         show_settings_button = false;
@@ -377,9 +381,9 @@ let
       umbriel_overview_type_to_launch_enabled = true;
     };
     theme = {
+      builtin = "Kanagawa";
       community_palette = "Oxide";
-      source = "custom";
-      templates.builtin_ids = [ "btop" "kcolorscheme" "luciole" ];
+      templates.builtin_ids = [ "kcolorscheme" "luciole" ];
       wallpaper_scheme = "soft";
     };
     weather = {
