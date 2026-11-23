@@ -115,6 +115,9 @@ in
       "Mod+Slash" = {
         "action" = "spawn xdg-open ~";
       };
+      "Mod+Shift+Escape" = {
+        "action" = "spawn xdg-terminal-exec -- btop";
+      };
       "XF86AudioPlay" = {
         "action" = "spawn playerctl play-pause";
         "allow_when_locked" = true;
