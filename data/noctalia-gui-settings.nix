@@ -57,13 +57,13 @@ let
           padding = 6.0;
         }
         {
-          accordion = true;
+          accordion = false;
           accordion_direction = "start";
           border_width = 1.0;
           enabled = true;
           fill = "surface";
           id = "g1";
-          members = [ "btop" "ram" "Swap" "cpu" "network_rx" ];
+          members = [ "ram" "Swap" "cpu" "network_rx" "btop" ];
           opacity = 1.0;
           padding = 6.0;
         }
@@ -338,6 +338,7 @@ let
       "avivbintangaringga/nix-monitor"
       "icefish/phone-connect"
       "noctalia/umbriel-companion"
+      "alexander/screen-toolkit"
       "dmopp/settings-to-nix"
     ];
     shell = {
@@ -383,7 +384,7 @@ let
     theme = {
       builtin = "Kanagawa";
       community_palette = "Oxide";
-      templates.builtin_ids = [ "kcolorscheme" "luciole" ];
+      templates.builtin_ids = [ "gtk3" "gtk4" "kcolorscheme" "luciole" "qt" ];
       wallpaper_scheme = "soft";
     };
     weather = {
@@ -414,6 +415,7 @@ let
       battery.actions.right = "power-cycle";
       btop = {
         actions.left = "exec xdg-terminal-exec -- btop";
+        color = "tertiary";
         glyph = "heart-rate-monitor";
         type = "custom_button";
       };

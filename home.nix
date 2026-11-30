@@ -19,7 +19,7 @@ in
       blender
       # siril
       darktable
-      zotero
+      tev
       spotifast
       inkscape
       # freecad
@@ -30,6 +30,7 @@ in
       legcord
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
+      inputs.zotero.packages.${sys}.zotero
     ];
     sessionVariables.NIXOS_OZONE_WL = "1";
     pointerCursor = {

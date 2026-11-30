@@ -3,9 +3,11 @@
     settings = {
       extra-substituters = [
         "https://noctalia.cachix.org"
+        "https://retorquere.cachix.org"
       ];
       extra-trusted-public-keys = [
-        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="        
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        "retorquere.cachix.org-1:DXyflyaoVSgamtgmzgZk1L1m868q6c/zN89ewzEwmqQ="
       ];
       experimental-features = [
         "nix-command"
