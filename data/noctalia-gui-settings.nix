@@ -192,6 +192,7 @@ let
             show_keyboard_layout = true;
             show_login_button = true;
             show_media = true;
+            show_media_controls = true;
             show_password_reveal = true;
             show_session_buttons = true;
             show_unlock_hint = true;
@@ -220,6 +221,7 @@ let
             show_keyboard_layout = true;
             show_login_button = true;
             show_media = true;
+            show_media_controls = true;
             show_password_reveal = true;
             show_session_buttons = true;
             show_unlock_hint = true;
@@ -230,11 +232,11 @@ let
         "lockscreen-login-box@HDMI-A-1" = {
           box_height = 196.0;
           box_width = 810.0;
-          cx = 1920.0;
-          cy = 1200.0;
+          cx = 2560.0;
+          cy = 1440.0;
           output = "HDMI-A-1";
-          placement_height = 1200.0;
-          placement_width = 1920.0;
+          placement_height = 1440.0;
+          placement_width = 2560.0;
           rotation = 0.0;
           settings = {
             background_color = "surface_container";
@@ -248,6 +250,7 @@ let
             show_keyboard_layout = true;
             show_login_button = true;
             show_media = true;
+            show_media_controls = true;
             show_password_reveal = true;
             show_session_buttons = true;
             show_unlock_hint = true;
@@ -276,6 +279,7 @@ let
             show_keyboard_layout = true;
             show_login_button = true;
             show_media = true;
+            show_media_controls = true;
             show_password_reveal = true;
             show_session_buttons = true;
             show_unlock_hint = true;

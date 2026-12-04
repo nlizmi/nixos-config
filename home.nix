@@ -16,6 +16,8 @@ in
       wget
       unzip
       ffmpeg
+      imagemagick
+      yazi
       blender
       # siril
       darktable
