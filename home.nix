@@ -17,6 +17,7 @@ in
       unzip
       ffmpeg
       imagemagick
+      ghostscript
       yazi
       blender
       # siril
