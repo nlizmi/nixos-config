@@ -1,9 +1,7 @@
-{ inputs, config, pkgs, lib, ... }:
-let
+{ inputs, config, pkgs, lib, ... }: let
   username = "nlizmi";
   sys = pkgs.stdenv.hostPlatform.system;
-in
-{
+in {
   home = {
     inherit username;
     homeDirectory = "/home/${username}";
@@ -48,7 +46,7 @@ in
 
   programs = {
     noctalia = import programs/noctalia.nix;
-    umbriel = import programs/umbriel.nix;
+    umbriel = import programs/umbriel.nix inputs;
     luciole.enable = true;
     bash.enable = true;
     nushell = import programs/nushell.nix;
