@@ -87,6 +87,6 @@ in {
         allow_when_locked = true;
         repeat = false;
       };
-    }) ["Mod+Ctrl+Comma" "Mod+Ctrl+Period"];
+    }) ["Mod+Ctrl+Comma" "Mod+Ctrl+Period" "Mod+M"];
   };
 }
