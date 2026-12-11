@@ -34,66 +34,31 @@ in {
       };
       tab_bar.font = "0xProto Nerd Font 11";
     };
-    # colors.border = {
-    #   focused = colors.lime;
-    #   unfocused = colors.bright;
-    #   outer = colors.darker;
-    # };
-    keybinds = builtins.removeAttrs (defaults.keybinds // {
-      "Mod+T" = {
-        action = "spawn xdg-terminal-exec";
-        repeat = false;
-      };
-      "Mod+Shift+T" = {
-        action = "spawn xdg-terminal-exec -- todo";
-        repeat = false;
-      };
-      "Mod+Slash" = {
-        action = "spawn xdg-open ~";
-        repeat = false;
-      };
-      "Mod+Shift+Escape" = {
-        action = "spawn xdg-terminal-exec -- btop";
-        repeat = false;
-      };
-      XF86Calculator = {
-        action = "spawn gnome-calculator";
-        repeat = false;
-      };
+    keybinds = let
+      norepeat = cmd: { action = cmd; repeat = false; };
+    in builtins.removeAttrs (defaults.keybinds // {
+      "Mod+T" = norepeat "spawn xdg-terminal-exec";
+      "Mod+Shift+T" = norepeat "spawn xdg-terminal-exec -- todo";
+      "Mod+Slash" = norepeat "spawn xdg-open ~";
+      "Mod+Shift+Escape" = norepeat "spawn xdg-terminal-exec -- btop";
+      XF86Calculator = norepeat "spawn gnome-calculator";
 
-      "Mod+F" = {
-        action = "window-toggle-maximize";
-        repeat = false;
-      };
-      "Mod+Ctrl+F" = {
-        action = "window-toggle-maximize-to-edges";
-        repeat = false;
-      };
-      "Mod+Shift+F" = {
-        action = "window-toggle-fullscreen";
-        repeat = false;
-      };
-      "Mod+Alt+F" = {
-        action = "window-toggle-windowed-fullscreen";
-        repeat = false;
-      };
+      "Mod+F" = norepeat "window-toggle-maximize";
+      "Mod+Ctrl+F" = norepeat "window-toggle-maximize-to-edges";
+      "Mod+Shift+F" = norepeat "window-toggle-fullscreen";
+      "Mod+Alt+F" = norepeat "window-toggle-windowed-fullscreen";
       "Mod+Comma" = "window-consume-or-expel-left";
       "Mod+Period" = "window-consume-or-expel-right";
+      "Mod+Grave" = norepeat "scratchpad-toggle";
+      "Mod+Shift+Grave" = norepeat "window-move-to-scratchpad";
+      "Mod+Ctrl+Grave" = norepeat "window-restore-from-scratchpad";
 
-      "Mod+V" = {
-        action = "spawn noctalia msg panel-toggle clipboard";
-        repeat = false;
-      };
-      "Mod+Tab" = "spawn noctalia msg window-switcher";
-
-      Print = "spawn noctalia msg screenshot-region";
-      "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen";
-      "Alt+Print" = "spawn noctalia msg screenshot-window";
-      XF86AudioMicMute = {
-        action = "spawn noctalia msg mic-mute";
-        allow_when_locked = true;
-        repeat = false;
-      };
-    }) ["Mod+Ctrl+Comma" "Mod+Ctrl+Period" "Mod+M"];
+      "Mod+Space" = norepeat "spawn noctalia msg panel-toggle launcher";
+      "Mod+V" = norepeat "spawn noctalia msg panel-toggle clipboard";
+      Print = norepeat "spawn noctalia msg screenshot-region";
+      "Ctrl+Print" = norepeat "spawn noctalia msg screenshot-fullscreen";
+      "Alt+Print" = norepeat "spawn noctalia msg screenshot-window";
+      XF86AudioMicMute = (norepeat "spawn noctalia msg mic-mute") // { allow_when_locked = true; };
+    }) ["Mod+Ctrl+Comma" "Mod+Ctrl+Period" "Mod+M" "Mod+Shift+Space" "Mod+Ctrl+Space"];
   };
 }
