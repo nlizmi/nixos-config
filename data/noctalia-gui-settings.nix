@@ -388,7 +388,7 @@ let
     theme = {
       builtin = "Kanagawa";
       community_palette = "Oxide";
-      templates.builtin_ids = [ "gtk3" "gtk4" "kcolorscheme" "luciole" "qt" ];
+      templates.builtin_ids = [ "gtk3" "gtk4" "kcolorscheme" "luciole" "qt" "umbriel" ];
       wallpaper_scheme = "soft";
     };
     weather = {

@@ -5,6 +5,9 @@ in {
   enable = true;
   package = null;
   settings = {
+    include.optional.files = [
+      "~/.config/umbriel/noctalia.toml"
+    ];
     input = {
       keyboard = {
         layout = "us";
@@ -25,13 +28,17 @@ in {
     appearance = {
       border_width = 4;
       corner_radius = 12;
-      title_bar.mode = "negotiated";
+      title_bar = {
+        mode = "negotiated";
+        font = "0xProto Nerd Font 11";
+      };
+      tab_bar.font = "0xProto Nerd Font 11";
     };
-    colors.border = {
-      focused = colors.lime;
-      unfocused = colors.bright;
-      outer = colors.darker;
-    };
+    # colors.border = {
+    #   focused = colors.lime;
+    #   unfocused = colors.bright;
+    #   outer = colors.darker;
+    # };
     keybinds = builtins.removeAttrs (defaults.keybinds // {
       "Mod+T" = {
         action = "spawn xdg-terminal-exec";
