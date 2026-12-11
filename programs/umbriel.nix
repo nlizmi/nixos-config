@@ -59,6 +59,6 @@ in {
       "Ctrl+Print" = norepeat "spawn noctalia msg screenshot-fullscreen";
       "Alt+Print" = norepeat "spawn noctalia msg screenshot-window";
       XF86AudioMicMute = (norepeat "spawn noctalia msg mic-mute") // { allow_when_locked = true; };
-    }) ["Mod+Ctrl+Comma" "Mod+Ctrl+Period" "Mod+M" "Mod+Shift+Space" "Mod+Ctrl+Space"];
+    }) ["Mod+Ctrl+Comma" "Mod+Ctrl+Period" "Mod+M" "Mod+Shift+Space" "Mod+Ctrl+Space" "Mod"];
   };
 }
