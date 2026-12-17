@@ -60,7 +60,7 @@
       plugins = [ pkgs.networkmanager-openconnect ];
     };
     firewall = {
-      allowedTCPPorts = [ 57621 ];
+      allowedTCPPorts = [ 57621 25565 ];
       allowedUDPPorts = [ 5353 ];
     };
   };

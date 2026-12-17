@@ -13,10 +13,10 @@ let
     audio.enable_overdrive = true;
     backdrop = {
       enabled = true;
-      tint_intensity = 0.69999998435378075;
+      tint_intensity = 0.6999999843537807;
     };
     bar.default = {
-      background_opacity = 0.69999998435378075;
+      background_opacity = 0.6999999843537807;
       capsule = true;
       capsule_fill = "surface";
       capsule_group = [
@@ -106,7 +106,7 @@ let
       warning_threshold = 20;
     };
     bluetooth.connection_notifications = true;
-    brightness.minimum_brightness = 0.0099999997764825821;
+    brightness.minimum_brightness = 0.009999999776482582;
     calendar = {
       account = {
         nbl25 = {
@@ -159,7 +159,7 @@ let
       widget = { };
       widget_order = [ ];
     };
-    dock.inactive_opacity = 0.84999998100101948;
+    dock.inactive_opacity = 0.8499999810010195;
     location.address = "Ithaca, New York";
     lockscreen.transition = [ "disc" "honeycomb" "stripes" "wipe" ];
     lockscreen_widgets = {
@@ -296,7 +296,7 @@ let
       ];
     };
     notification = {
-      background_opacity = 0.84999998100101948;
+      background_opacity = 0.8499999810010195;
       layer = "overlay";
       position = "top_left";
     };
