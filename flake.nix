@@ -24,12 +24,11 @@
     zotero.url = "github:retorquere/zotero-pkg";
   };
 
-  outputs = inputs: {
-    nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
+  outputs = inputs: let
+    mkHost = host: inputs.nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [
         ./configuration.nix
-        ./hardware-configuration.nix
         inputs.home-manager.nixosModules.default
         inputs.septabee.nixosModules.default
         inputs.umbriel.nixosModules.default
@@ -40,7 +39,15 @@
             inputs.luciole.homeModules.default
           ];
         }
+
+        ./hosts/${host}
+        ./hosts/${host}/hardware-configuration.nix
       ];
+    };
+  in {
+    nixosConfigurations = {
+      frogtop = mkHost "frogtop";
+      toadinator = mkHost "toadinator";
     };
   };
 }

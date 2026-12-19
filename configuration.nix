@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, ... }: {
+{ inputs, pkgs, ... }: {
   nix = {
     settings = {
       extra-substituters = [
@@ -36,13 +36,6 @@
     users.nlizmi = ./home.nix;
   };
 
-  swapDevices = [
-    {
-      device = "/swapfile";
-      size = 16 * 1024;
-    }
-  ];
-
   boot = {
     loader = {
       systemd-boot.enable = true;
@@ -54,7 +47,6 @@
   };
 
   networking = {
-    hostName = "nixos";
     networkmanager = {
       enable = true;
       plugins = [ pkgs.networkmanager-openconnect ];
