@@ -42,6 +42,7 @@ in {
       gtk.enable = true;
       x11.enable = true;
     };
+    file.".XCompose".source = data/XCompose;
   };
 
   programs = {
