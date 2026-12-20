@@ -340,7 +340,6 @@ let
       "oldirtty/color_picker"
       "elijaharch/wl-screen-mirror"
       "avivbintangaringga/nix-monitor"
-      "icefish/phone-connect"
       "noctalia/umbriel-companion"
       "alexander/screen-toolkit"
       "dmopp/settings-to-nix"
