@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, lib, ... }: let
+{ inputs, pkgs, ... }: let
   username = "nlizmi";
   sys = pkgs.stdenv.hostPlatform.system;
 in {
@@ -28,11 +28,11 @@ in {
       # kalamine
       warp
       # celluloid
-      legcord
       godot
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
       inputs.zotero.packages.${sys}.zotero
+      inputs.discord-phoenix.packages.${sys}.default
     ];
     sessionVariables.NIXOS_OZONE_WL = "1";
     pointerCursor = {

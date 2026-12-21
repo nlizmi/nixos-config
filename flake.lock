@@ -15,6 +15,26 @@
         "type": "github"
       }
     },
+    "discord-phoenix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797679903,
+        "narHash": "sha256-B9+kdkN0GSFqKRS7HE7PF/DZy16BJ2q4OtKRag+5vww=",
+        "owner": "efetutorial",
+        "repo": "discord-phoenix-nix",
+        "rev": "0dea1e35a37e433e1fe2a6826e1fb244b2807bdb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "efetutorial",
+        "repo": "discord-phoenix-nix",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -132,6 +152,7 @@
     },
     "root": {
       "inputs": {
+        "discord-phoenix": "discord-phoenix",
         "home-manager": "home-manager",
         "luciole": "luciole",
         "nixpkgs": "nixpkgs_2",

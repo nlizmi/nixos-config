@@ -22,6 +22,10 @@
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     luciole.url = "github:noctalia-dev/luciole/cachix";
     zotero.url = "github:retorquere/zotero-pkg";
+    discord-phoenix = {
+      url = "github:efetutorial/discord-phoenix-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: let
