@@ -38,7 +38,7 @@ in {
     keybinds = let
       norepeat = cmd: { action = cmd; repeat = false; };
     in builtins.removeAttrs (defaults.keybinds // {
-      "Mod+Enter" = norepeat "spawn xdg-terminal-exec";
+      "Mod+Return" = norepeat "spawn xdg-terminal-exec";
       "Mod+T" = norepeat "spawn xdg-terminal-exec -- todo";
       "Mod+Slash" = norepeat "spawn xdg-open ~";
       "Mod+Shift+Escape" = norepeat "spawn xdg-terminal-exec -- btop";
