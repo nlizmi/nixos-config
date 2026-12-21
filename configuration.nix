@@ -43,7 +43,6 @@
       timeout = 3;
     };
     kernelPackages = pkgs.linuxPackages_latest;
-    zswap.enable = true;
   };
 
   networking = {
@@ -146,4 +145,17 @@
     nerd-fonts._0xproto
     arkpandora_ttf
   ];
+
+  xdg.mime.defaultApplications = {
+    "application/xhtml+xml" = "zen.desktop";
+    "application/x-extension-*" = "zen.desktop";
+    "x-scheme-handler/*" = "zen.desktop";
+    "text/*" = "Helix.desktop";
+    "application/x-shellscript" = "Helix.desktop";
+    "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
+    "image/!(*canon-cr2)" = "org.gnome.Loupe.desktop";
+    "image/x-canon-cr2" = "tev.desktop";
+    "inode/directory" = "dev.noctalia.luciole.desktop";
+    "application/zip" = "dev.noctalia.luciole.desktop";
+  };
 }

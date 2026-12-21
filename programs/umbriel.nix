@@ -42,6 +42,7 @@ in {
       "Mod+T" = norepeat "spawn xdg-terminal-exec -- todo";
       "Mod+Slash" = norepeat "spawn xdg-open ~";
       "Mod+Shift+Escape" = norepeat "spawn xdg-terminal-exec -- btop";
+      "Mod+B" = norepeat "spawn xdg-open about:blank";
       XF86Calculator = norepeat "spawn gnome-calculator";
 
       "Mod+F" = norepeat "window-toggle-maximize";
