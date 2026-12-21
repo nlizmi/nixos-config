@@ -22,23 +22,23 @@
 
   services.xserver.videoDrivers = [ "nvidia" ];
 
-  fileSystems = let
-    folders = [
-      "Downloads"
-      "Documents"
-      "Pictures"
-      "Videos"
-      "Music"
-    ];
-  in builtins.listToAttrs (
-    map (folder: {
-      name = "/home/nlizmi/${folder}";
-      value = {
-        device = "/data/nlizmi/${folder}";
-        fsType = "none";
-        options = [ "bind" ];
-        depends = [ "/data" ];
-      };
-    }) folders
-  );
+  # fileSystems = let
+  #   folders = [
+  #     "Downloads"
+  #     "Documents"
+  #     "Pictures"
+  #     "Videos"
+  #     "Music"
+  #   ];
+  # in builtins.listToAttrs (
+  #   map (folder: {
+  #     name = "/home/nlizmi/${folder}";
+  #     value = {
+  #       device = "/data/nlizmi/${folder}";
+  #       fsType = "none";
+  #       options = [ "bind" ];
+  #       depends = [ "/data" ];
+  #     };
+  #   }) folders
+  # );
 }
