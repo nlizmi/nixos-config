@@ -149,12 +149,14 @@
   xdg.mime.defaultApplications = {
     "application/xhtml+xml" = "zen.desktop";
     "application/x-extension-*" = "zen.desktop";
-    "x-scheme-handler/*" = "zen.desktop";
+    "x-scheme-handler/http" = "zen.desktop";
+    "x-scheme-handler/https" = "zen.desktop";
+    "x-scheme-handler/chrome" = "zen.desktop";
+    "x-scheme-handler/about" = "zen.desktop";
     "text/*" = "Helix.desktop";
     "application/x-shellscript" = "Helix.desktop";
     "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
-    "image/!(*canon-cr2)" = "org.gnome.Loupe.desktop";
-    "image/x-canon-cr2" = "tev.desktop";
+    "image/*" = "org.gnome.Loupe.desktop";
     "inode/directory" = "dev.noctalia.luciole.desktop";
     "application/zip" = "dev.noctalia.luciole.desktop";
   };
