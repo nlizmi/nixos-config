@@ -63,7 +63,7 @@ let
           enabled = true;
           fill = "surface";
           id = "g1";
-          members = [ "ram" "Swap" "cpu" "network_rx" "btop" ];
+          members = [ "ram" "Swap" "cpu" "GPU" "network_rx" "btop" ];
           opacity = 1.0;
           padding = 6.0;
         }
@@ -174,11 +174,11 @@ let
         "lockscreen-login-box@DP-1" = {
           box_height = 196.0;
           box_width = 810.0;
-          cx = 1280.0;
-          cy = 1197.3333740234375;
+          cx = 960.0;
+          cy = 898.0;
           output = "DP-1";
-          placement_height = 1440.0;
-          placement_width = 2560.0;
+          placement_height = 1080.0;
+          placement_width = 1920.0;
           rotation = 0.0;
           settings = {
             background_color = "surface_container";
@@ -387,6 +387,8 @@ let
     theme = {
       builtin = "Kanagawa";
       community_palette = "Oxide";
+      custom_palette = "greenflow";
+      source = "custom";
       templates.builtin_ids = [ "gtk3" "gtk4" "kcolorscheme" "luciole" "qt" "umbriel" ];
       wallpaper_scheme = "soft";
     };
@@ -396,6 +398,11 @@ let
       unit = "imperial";
     };
     widget = {
+      GPU = {
+        glyph = "chart-grid-dots";
+        stat = "gpu_usage";
+        type = "sysmon";
+      };
       Swap = {
         stat = "swap_pct";
         type = "sysmon";

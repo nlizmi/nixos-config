@@ -29,6 +29,7 @@ in {
       warp
       # celluloid
       godot
+      lutris
       inputs.zen-browser.packages.${sys}.default
       inputs.todo.packages.${sys}.default
       inputs.zotero.packages.${sys}.zotero

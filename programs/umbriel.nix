@@ -18,6 +18,7 @@ in {
         natural_scroll = true;
       };
     };
+    output."DP-1".mode = "highest_refresh";
     layout = {
       extent_presets = [ 0.333 0.5 0.667 1.0 ];
       struts = {
@@ -37,8 +38,8 @@ in {
     keybinds = let
       norepeat = cmd: { action = cmd; repeat = false; };
     in builtins.removeAttrs (defaults.keybinds // {
-      "Mod+T" = norepeat "spawn xdg-terminal-exec";
-      "Mod+Shift+T" = norepeat "spawn xdg-terminal-exec -- todo";
+      "Mod+Enter" = norepeat "spawn xdg-terminal-exec";
+      "Mod+T" = norepeat "spawn xdg-terminal-exec -- todo";
       "Mod+Slash" = norepeat "spawn xdg-open ~";
       "Mod+Shift+Escape" = norepeat "spawn xdg-terminal-exec -- btop";
       XF86Calculator = norepeat "spawn gnome-calculator";
@@ -58,6 +59,7 @@ in {
       Print = norepeat "spawn noctalia msg screenshot-region";
       "Ctrl+Print" = norepeat "spawn noctalia msg screenshot-fullscreen";
       "Alt+Print" = norepeat "spawn noctalia msg screenshot-window";
+      "Mod+Tab" = "spawn noctalia msg window-switcher";
       XF86AudioMicMute = (norepeat "spawn noctalia msg mic-mute") // { allow_when_locked = true; };
     }) ["Mod+Ctrl+Comma" "Mod+Ctrl+Period" "Mod+M" "Mod+Shift+Space" "Mod+Ctrl+Space" "Mod"];
   };
