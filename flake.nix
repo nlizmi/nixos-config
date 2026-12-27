@@ -26,6 +26,7 @@
       url = "github:efetutorial/discord-phoenix-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
   };
 
   outputs = inputs: let
@@ -36,6 +37,7 @@
         inputs.home-manager.nixosModules.default
         inputs.septabee.nixosModules.default
         inputs.umbriel.nixosModules.default
+        inputs.nix-flatpak.nixosModules.nix-flatpak
 
         {
           home-manager.users.nlizmi.imports = [
