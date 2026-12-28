@@ -77,7 +77,10 @@
       xkb.layout = "us";
     };
     displayManager.noctalia-greeter = import programs/noctalia-greeter.nix;
-    gnome.core-apps.enable = true;
+    gnome = {
+      core-apps.enable = true;
+      gnome-keyring.enable = true;
+    };
     printing = {
       enable = true;
       drivers = with pkgs; [
