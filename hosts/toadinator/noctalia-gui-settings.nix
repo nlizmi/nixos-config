@@ -40,7 +40,7 @@ let
           fill = "primary";
           foreground = "on_primary";
           id = "g3";
-          members = [ "volume" "brightness" "battery" ];
+          members = [ "volume" ];
           opacity = 1.0;
           padding = 6.0;
         }
@@ -63,7 +63,7 @@ let
           enabled = true;
           fill = "surface";
           id = "g1";
-          members = [ "ram" "Swap" "cpu" "GPU" "network_rx" "btop" ];
+          members = [ "ram" "cpu" "GPU" "network_rx" "btop" ];
           opacity = 1.0;
           padding = 6.0;
         }
@@ -76,16 +76,7 @@ let
         middle = "settings-open bar";
         right = "none";
       };
-      end = [
-        "group:g1"
-        "tray"
-        "group:g4"
-        "bar"
-        "group:g3"
-        "bar_2"
-        "settings"
-        "session"
-      ];
+      end = [ "group:g1" "tray" "group:g4" "group:g3" "bar_2" "settings" "session" ];
       margin_ends = 16;
       padding = 6;
       panel_overlap = 0;
@@ -160,7 +151,7 @@ let
       widget_order = [ ];
     };
     dock.inactive_opacity = 0.8499999810010195;
-    location.address = "Ithaca, New York";
+    location.address = "Mount Airy, Maryland";
     lockscreen.transition = [ "disc" "honeycomb" "stripes" "wipe" ];
     lockscreen_widgets = {
       enabled = false;
@@ -200,6 +191,35 @@ let
           };
           type = "login_box";
         };
+        "lockscreen-login-box@DP-2" = {
+          box_height = 196.0;
+          box_width = 810.0;
+          cx = 960.0;
+          cy = 898.0;
+          output = "DP-2";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+          rotation = 0.0;
+          settings = {
+            background_color = "surface_container";
+            background_opacity = 0.88;
+            background_radius = 12.0;
+            center_password_text = false;
+            input_opacity = 1.0;
+            input_radius = 6.0;
+            layout = "regular";
+            show_caps_lock = true;
+            show_keyboard_layout = true;
+            show_login_button = true;
+            show_media = true;
+            show_media_controls = true;
+            show_password_reveal = true;
+            show_session_buttons = true;
+            show_unlock_hint = true;
+            show_weather = true;
+          };
+          type = "login_box";
+        };
         "lockscreen-login-box@DP-3" = {
           box_height = 196.0;
           box_width = 810.0;
@@ -208,6 +228,35 @@ let
           output = "DP-3";
           placement_height = 2160.0;
           placement_width = 3840.0;
+          rotation = 0.0;
+          settings = {
+            background_color = "surface_container";
+            background_opacity = 0.88;
+            background_radius = 12.0;
+            center_password_text = false;
+            input_opacity = 1.0;
+            input_radius = 6.0;
+            layout = "regular";
+            show_caps_lock = true;
+            show_keyboard_layout = true;
+            show_login_button = true;
+            show_media = true;
+            show_media_controls = true;
+            show_password_reveal = true;
+            show_session_buttons = true;
+            show_unlock_hint = true;
+            show_weather = true;
+          };
+          type = "login_box";
+        };
+        "lockscreen-login-box@DP-4" = {
+          box_height = 196.0;
+          box_width = 810.0;
+          cx = 960.0;
+          cy = 898.0;
+          output = "DP-4";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
           rotation = 0.0;
           settings = {
             background_color = "surface_container";
@@ -293,6 +342,8 @@ let
         "lockscreen-login-box@DP-3"
         "lockscreen-login-box@HDMI-A-1"
         "lockscreen-login-box@eDP-1"
+        "lockscreen-login-box@DP-2"
+        "lockscreen-login-box@DP-4"
       ];
     };
     notification = {
@@ -322,7 +373,7 @@ let
       "dmopp/settings-to-nix" = {
         panel_open_near_click = true;
         panel_position = "auto";
-        target_path = "/etc/nixos/data/noctalia-gui-settings.nix";
+        target_path = "/etc/nixos/hosts/toadinator/noctalia-gui-settings.nix";
       };
       "icefish/phone-connect".battery_display = "hidden";
       "mindnbytes/nix-status" = {
@@ -403,10 +454,6 @@ let
         stat = "gpu_usage";
         type = "sysmon";
       };
-      Swap = {
-        stat = "swap_pct";
-        type = "sysmon";
-      };
       Todo = {
         actions.left = "exec xdg-terminal-exec -- todo";
         glyph = "checkbox";
@@ -416,10 +463,6 @@ let
         color_2 = "secondary";
         mirrored = false;
         show_when_idle = true;
-      };
-      bar = {
-        actions.right = "exec kdeconnect-app";
-        type = "icefish/phone-connect:bar";
       };
       bar_2.type = "noctalia/umbriel-companion:bar";
       battery.actions.right = "power-cycle";
