@@ -34,6 +34,7 @@ in {
         font = "0xProto Nerd Font 11";
       };
       tab_bar.font = "0xProto Nerd Font 11";
+      blur.optimized = false;
     };
     keybinds = let
       norepeat = cmd: { action = cmd; repeat = false; };

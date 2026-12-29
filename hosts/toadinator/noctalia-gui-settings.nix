@@ -70,7 +70,6 @@ let
       ];
       center = [ "clock" "weather" ];
       concave_edge_corners = false;
-      contact_shadow = true;
       dead_zone.actions = {
         left = "panel-toggle control-center home";
         middle = "settings-open bar";
