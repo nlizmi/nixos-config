@@ -368,7 +368,7 @@ let
         system_stats_check_duration_threshold = 5;
         system_stats_check_interval = 10;
         update_check_duration_threshold = 1;
-        update_command = "nix flake update --flake /etc/nixos; nh os switch";
+        update_command = "nix flake update --flake /etc/nixos; nh os boot";
       };
       "dmopp/settings-to-nix" = {
         panel_open_near_click = true;
