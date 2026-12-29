@@ -76,5 +76,12 @@ in {
 
   services.mpris-proxy.enable = true;
   xdg.terminal-exec.enable = true;
-  gtk.enable = true;
+
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "Adwaita";
+      package = pkgs.adwaita-icon-theme;
+    };
+  };
 }

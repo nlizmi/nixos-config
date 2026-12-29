@@ -1,6 +1,10 @@
 { inputs, pkgs, ... }: {
   nix = {
     settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
       extra-substituters = [
         "https://noctalia.cachix.org"
         "https://retorquere.cachix.org"
@@ -9,15 +13,8 @@
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         "retorquere.cachix.org-1:DXyflyaoVSgamtgmzgZk1L1m868q6c/zN89ewzEwmqQ="
       ];
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
     };
-    optimise = {
-      automatic = true;
-      dates = "03:45";
-    };
+    optimise.automatic = true;
   };
  
   system.stateVersion = "25.11";
@@ -45,14 +42,26 @@
     kernelPackages = pkgs.linuxPackages_latest;
   };
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
   networking = {
     networkmanager = {
       enable = true;
-      plugins = [ pkgs.networkmanager-openconnect ];
+      plugins = with pkgs; [
+        networkmanager-openconnect
+      ];
     };
     firewall = {
-      allowedTCPPorts = [ 57621 25565 ];
-      allowedUDPPorts = [ 5353 ];
+      allowedTCPPorts = [
+        57621 # Spotify: mobile sync
+        25565 # Minecraft: LAN server
+      ];
+      allowedUDPPorts = [
+        5353 # Spotify: Google Cast device discovery
+      ];
     };
   };
 
@@ -62,14 +71,21 @@
   services = {
     xserver = {
       enable = true;
-      excludePackages = [ pkgs.xterm ];
+      excludePackages = with pkgs; [
+        xterm
+      ];
       xkb.layout = "us";
     };
     displayManager.noctalia-greeter = import programs/noctalia-greeter.nix;
-    desktopManager.gnome.enable = true;
+    gnome = {
+      core-apps.enable = true;
+      gnome-keyring.enable = true;
+    };
     printing = {
       enable = true;
-      drivers = [ pkgs.hplip ];
+      drivers = with pkgs; [
+        hplip
+      ];
     };
     pulseaudio.enable = false;
     pipewire = {
@@ -87,6 +103,13 @@
       openFirewall = true;
     };
     gvfs.enable = true;
+    upower.enable = true;
+    flatpak = {
+      enable = true;
+      packages = [
+        "org.vinegarhq.Sober"
+      ];
+    };
   };
 
   security.rtkit.enable = true;
@@ -119,6 +142,8 @@
       papers
       nautilus
       gnome-system-monitor
+      gnome-software
+      gnome-music
     ];
     shells = [
       pkgs.bash
@@ -127,6 +152,7 @@
   };
 
   programs = {
+    dconf.enable = true;
     steam = import programs/steam.nix;
     nix-ld = import programs/nix-ld.nix pkgs;
     nh = import programs/nh.nix;
