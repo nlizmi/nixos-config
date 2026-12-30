@@ -407,9 +407,9 @@ let
           "zen"
           "kitty"
           "dev.noctalia.luciole"
-          "code"
-          "md.obsidian.Obsidian"
           "spotifast"
+          "discord-phoenix"
+          "steam"
         ];
         show_session_button = false;
         show_settings_button = false;
